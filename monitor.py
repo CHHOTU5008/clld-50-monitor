@@ -1,0 +1,92 @@
+import json
+import os
+import re
+import time
+import urllib.parse
+import urllib.request
+from pathlib import Path
+from playwright.sync_api import sync_playwright
+
+COINS = [
+    "BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "AVAX", "LINK", "DOT",
+    "LTC", "BCH", "UNI", "ATOM", "NEAR", "APT", "ARB", "OP", "SUI", "SEI",
+    "INJ", "TIA", "FIL", "ETC", "AAVE", "MKR", "RUNE", "SAND", "GALA", "TRX",
+    "TON", "SHIB", "PEPE", "WIF", "BONK", "FET", "RENDER", "GRT", "ALGO", "VET",
+    "ICP", "HBAR", "STX", "IMX", "LDO", "CRV", "DYDX", "GMX", "JUP", "PYTH",
+]
+
+STATE_FILE = Path("state.json")
+BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
+CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+
+SIGNAL_PATTERN = re.compile(
+    r"((?:Bullish|Bearish|Neutral)[^\n]{0,25})\s*\n?\s*(\d{1,2}[/-]\d{1,2}\s+\d{1,2}:\d{2})",
+    re.IGNORECASE,
+)
+
+def send_telegram(text: str) -> None:
+    url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
+    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": text}).encode()
+    urllib.request.urlopen(url, data=data, timeout=15)
+
+def load_state() -> dict:
+    if STATE_FILE.exists():
+        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+    return {}
+
+def save_state(state: dict) -> None:
+    STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
+def extract_signal_and_time(page_text: str):
+    start = page_text.find("CLLD")
+    block = page_text[start : start + 260] if start != -1 else page_text
+    match = SIGNAL_PATTERN.search(block)
+    if not match:
+        return None
+    label = " ".join(match.group(1).split())
+    timestamp = match.group(2).strip()
+    return {"label": label, "timestamp": timestamp}
+
+def main() -> None:
+    state = load_state()
+    changed_alerts = []
+
+    with sync_playwright() as p:
+        browser = p.chromium.launch(headless=True)
+        context = browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36"
+        )
+        page = context.new_page()
+
+        for coin in COINS:
+            url = f"https://coinglass.com{coin}"
+            try:
+                page.goto(url, wait_until="domcontentloaded", timeout=20000)
+                page.wait_for_timeout(2500)
+                current = extract_signal_and_time(page.inner_text("body"))
+                if not current:
+                    continue
+
+                prev = state.get(coin)
+                if prev != current:
+                    state[coin] = current
+                    if prev is not None:
+                        changed_alerts.append(
+                            f"{coin}: {prev['label']} ({prev['timestamp']}) -> {current['label']} ({current['timestamp']})"
+                        )
+            except Exception as exc:
+                print(f"{coin} error: {exc}")
+
+            time.sleep(1.0)
+
+        browser.close()
+
+    save_state(state)
+
+    if changed_alerts:
+        msg = "CLLD Signal Update:\n" + "\n".join(changed_alerts)
+        for i in range(0, len(msg), 3800):
+            send_telegram(msg[i : i + 3800])
+
+if __name__ == "__main__":
+    main()
