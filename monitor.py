@@ -25,7 +25,8 @@ SIGNAL_PATTERN = re.compile(
 )
 
 def send_telegram(text: str) -> None:
-    url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
+    base = "https://" + "api." + "telegram.org"
+    url = f"{base}/bot{BOT_TOKEN}/sendMessage"
     data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": text}).encode()
     urllib.request.urlopen(url, data=data, timeout=15)
 
@@ -59,7 +60,8 @@ def main() -> None:
         page = context.new_page()
 
         for coin in COINS:
-            url = f"https://coinglass.com{coin}"
+            site = "https://coinglass.com"
+            url = f"{site}/pro/futures/LiquidationLevels?coin={coin}"
             try:
                 page.goto(url, wait_until="domcontentloaded", timeout=20000)
                 page.wait_for_timeout(2500)
