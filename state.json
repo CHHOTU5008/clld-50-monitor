@@ -1,1 +1,182 @@
-{}
+{
+  "BTC": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 05:53"
+  },
+  "ETH": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 21:48"
+  },
+  "SOL": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 16:35"
+  },
+  "XRP": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 14:11"
+  },
+  "BNB": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 20:31"
+  },
+  "DOGE": {
+    "label": "Bearish turn",
+    "timestamp": "12-26 19:59"
+  },
+  "ADA": {
+    "label": "Bearish turn",
+    "timestamp": "12-26 20:45"
+  },
+  "AVAX": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 20:34"
+  },
+  "LINK": {
+    "label": "Bullish turn",
+    "timestamp": "12-29 02:11"
+  },
+  "DOT": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 00:02"
+  },
+  "LTC": {
+    "label": "Bearish turn",
+    "timestamp": "12-28 13:32"
+  },
+  "BCH": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 09:04"
+  },
+  "UNI": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 01:34"
+  },
+  "ATOM": {
+    "label": "Bullish turn",
+    "timestamp": "12-27 14:13"
+  },
+  "NEAR": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 05:32"
+  },
+  "APT": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 01:11"
+  },
+  "ARB": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 17:34"
+  },
+  "OP": {
+    "label": "Bullish turn",
+    "timestamp": "12-29 11:42"
+  },
+  "SUI": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 07:19"
+  },
+  "SEI": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 07:11"
+  },
+  "INJ": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 07:44"
+  },
+  "TIA": {
+    "label": "Bearish turn",
+    "timestamp": "12-28 15:06"
+  },
+  "FIL": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 02:28"
+  },
+  "ETC": {
+    "label": "Bullish turn",
+    "timestamp": "12-29 05:06"
+  },
+  "AAVE": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 01:16"
+  },
+  "RUNE": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 09:26"
+  },
+  "SAND": {
+    "label": "Bearish turn",
+    "timestamp": "12-28 23:49"
+  },
+  "GALA": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 18:34"
+  },
+  "TRX": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 06:02"
+  },
+  "WIF": {
+    "label": "Bearish turn",
+    "timestamp": "12-28 16:10"
+  },
+  "FET": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 07:49"
+  },
+  "RENDER": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 20:55"
+  },
+  "GRT": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 11:42"
+  },
+  "ALGO": {
+    "label": "Bearish turn",
+    "timestamp": "12-28 09:00"
+  },
+  "VET": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 01:46"
+  },
+  "ICP": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 19:44"
+  },
+  "HBAR": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 19:05"
+  },
+  "STX": {
+    "label": "Bearish turn",
+    "timestamp": "12-27 06:37"
+  },
+  "IMX": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 02:38"
+  },
+  "LDO": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 03:43"
+  },
+  "CRV": {
+    "label": "Bullish turn",
+    "timestamp": "12-28 07:44"
+  },
+  "DYDX": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 06:49"
+  },
+  "GMX": {
+    "label": "Bearish turn",
+    "timestamp": "12-29 04:36"
+  },
+  "JUP": {
+    "label": "Bullish turn",
+    "timestamp": "12-29 04:47"
+  },
+  "PYTH": {
+    "label": "Bearish turn",
+    "timestamp": "12-28 14:40"
+  }
+}
