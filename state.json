@@ -21,7 +21,7 @@
   },
   "DOGE": {
     "label": "Bearish turn",
-    "timestamp": "12-27 07:31"
+    "timestamp": "12-27 12:44"
   },
   "ADA": {
     "label": "Bearish turn",
@@ -116,8 +116,8 @@
     "timestamp": "12-29 11:32"
   },
   "WIF": {
-    "label": "Bearish turn",
-    "timestamp": "12-28 21:40"
+    "label": "Bullish turn",
+    "timestamp": "12-29 23:51"
   },
   "FET": {
     "label": "Bearish turn",
@@ -140,8 +140,8 @@
     "timestamp": "12-28 07:16"
   },
   "ICP": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 01:14"
+    "label": "Bearish turn",
+    "timestamp": "12-29 15:47"
   },
   "HBAR": {
     "label": "Bearish turn",
@@ -176,7 +176,7 @@
     "timestamp": "12-29 10:17"
   },
   "PYTH": {
-    "label": "Bearish turn",
-    "timestamp": "12-28 20:10"
+    "label": "Bullish turn",
+    "timestamp": "12-29 11:31"
   }
 }
