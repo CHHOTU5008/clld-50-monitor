@@ -4,6 +4,7 @@ import re
 import time
 import urllib.parse
 import urllib.request
+from datetime import datetime, timedelta
 from pathlib import Path
 from playwright.sync_api import sync_playwright
 
@@ -38,6 +39,13 @@ def load_state() -> dict:
 def save_state(state: dict) -> None:
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
 
+def utc_to_ist(ts_str: str) -> str:
+    clean_ts = " ".join(ts_str.split())
+    year = datetime.utcnow().year
+    dt = datetime.strptime(f"{year}-{clean_ts}", "%Y-%m-%d %H:%M")
+    ist_dt = dt + timedelta(hours=5, minutes=30)
+    return ist_dt.strftime("%m-%d %H:%M")
+
 def extract_signal_and_time(page_text: str):
     start = page_text.find("CLLD")
     block = page_text[start : start + 300] if start != -1 else page_text
@@ -45,7 +53,7 @@ def extract_signal_and_time(page_text: str):
     if not match:
         return None
     label = " ".join(match.group(1).split())
-    timestamp = " ".join(match.group(2).split())
+    timestamp = utc_to_ist(match.group(2))
     return {"label": label, "timestamp": timestamp}
 
 def main() -> None:
@@ -75,7 +83,7 @@ def main() -> None:
                     state[coin] = current
                     if prev is not None:
                         changed_alerts.append(
-                            f"{coin}: {prev['label']} ({prev['timestamp']}) -> {current['label']} ({current['timestamp']})"
+                            f"{coin}: {prev['label']} ({prev['timestamp']} IST) -> {current['label']} ({current['timestamp']} IST)"
                         )
             except Exception as exc:
                 print(f"{coin} error: {exc}")
@@ -87,7 +95,7 @@ def main() -> None:
     save_state(state)
 
     if changed_alerts:
-        msg = "CLLD Signal Update:\n" + "\n".join(changed_alerts)
+        msg = "CLLD Signal Update (IST):\n" + "\n".join(changed_alerts)
         for i in range(0, len(msg), 3800):
             send_telegram(msg[i : i + 3800])
 
