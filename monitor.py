@@ -20,7 +20,7 @@ BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 
 SIGNAL_PATTERN = re.compile(
-    r"((?:Bullish|Bearish|Neutral)[^\n]{0,25})\s*\n?\s*(\d{1,2}[/-]\d{1,2}\s+\d{1,2}:\d{2})",
+    r"(Bullish\s*turn|Bearish\s*turn|Bullish\s*lean|Bearish\s*lean|Neutral[^\d\n]{0,15})\s*(\d{1,2}-\d{1,2}\s+\d{1,2}:\d{2})",
     re.IGNORECASE,
 )
 
@@ -40,31 +40,32 @@ def save_state(state: dict) -> None:
 
 def extract_signal_and_time(page_text: str):
     start = page_text.find("CLLD")
-    block = page_text[start : start + 260] if start != -1 else page_text
+    block = page_text[start : start + 300] if start != -1 else page_text
     match = SIGNAL_PATTERN.search(block)
     if not match:
         return None
     label = " ".join(match.group(1).split())
-    timestamp = match.group(2).strip()
+    timestamp = " ".join(match.group(2).split())
     return {"label": label, "timestamp": timestamp}
 
 def main() -> None:
     state = load_state()
     changed_alerts = []
+    site = "https://" + "www." + "coinglass.com"
 
     with sync_playwright() as p:
         browser = p.chromium.launch(headless=True)
         context = browser.new_context(
-            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36"
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
+            viewport={"width": 1440, "height": 900},
         )
         page = context.new_page()
 
         for coin in COINS:
-            site = "https://coinglass.com"
-            url = f"{site}/pro/futures/LiquidationLevels?coin={coin}"
+            url = f"{site}/liquidation-levels/{coin}"
             try:
-                page.goto(url, wait_until="domcontentloaded", timeout=20000)
-                page.wait_for_timeout(2500)
+                page.goto(url, wait_until="domcontentloaded", timeout=25000)
+                page.wait_for_timeout(3000)
                 current = extract_signal_and_time(page.inner_text("body"))
                 if not current:
                     continue
