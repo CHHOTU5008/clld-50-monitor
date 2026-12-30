@@ -5,7 +5,7 @@
   },
   "ETH": {
     "label": "Bearish turn",
-    "timestamp": "12-28 07:34"
+    "timestamp": "12-28 09:10"
   },
   "SOL": {
     "label": "Bearish turn",
@@ -13,23 +13,23 @@
   },
   "XRP": {
     "label": "Bearish turn",
-    "timestamp": "12-28 07:59"
+    "timestamp": "12-28 12:16"
   },
   "BNB": {
     "label": "Bearish turn",
-    "timestamp": "12-28 07:54"
+    "timestamp": "12-28 09:10"
   },
   "DOGE": {
     "label": "Bearish turn",
-    "timestamp": "12-28 07:31"
+    "timestamp": "12-28 09:42"
   },
   "ADA": {
     "label": "Bullish turn",
     "timestamp": "12-29 21:42"
   },
   "AVAX": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 19:46"
+    "label": "Bullish turn",
+    "timestamp": "12-30 22:47"
   },
   "LINK": {
     "label": "Bullish turn",
@@ -48,12 +48,12 @@
     "timestamp": "12-30 06:19"
   },
   "UNI": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 10:51"
+    "label": "Bullish turn",
+    "timestamp": "12-30 23:27"
   },
   "ATOM": {
     "label": "Bullish turn",
-    "timestamp": "12-28 08:07"
+    "timestamp": "12-28 10:13"
   },
   "NEAR": {
     "label": "Bullish turn",
@@ -92,8 +92,8 @@
     "timestamp": "12-29 22:07"
   },
   "ETC": {
-    "label": "Bearish turn",
-    "timestamp": "12-29 15:04"
+    "label": "Bullish turn",
+    "timestamp": "12-30 16:47"
   },
   "AAVE": {
     "label": "Bearish turn",
@@ -109,7 +109,7 @@
   },
   "GALA": {
     "label": "Bullish turn",
-    "timestamp": "12-28 07:47"
+    "timestamp": "12-28 12:13"
   },
   "TRX": {
     "label": "Bearish turn",
@@ -136,12 +136,12 @@
     "timestamp": "12-30 16:23"
   },
   "VET": {
-    "label": "Bearish turn",
-    "timestamp": "12-29 14:35"
+    "label": "Bullish turn",
+    "timestamp": "12-31 01:38"
   },
   "ICP": {
-    "label": "Bullish turn",
-    "timestamp": "12-30 10:46"
+    "label": "Bearish turn",
+    "timestamp": "12-30 22:20"
   },
   "HBAR": {
     "label": "Bullish turn",
@@ -149,7 +149,7 @@
   },
   "STX": {
     "label": "Bearish turn",
-    "timestamp": "12-28 08:22"
+    "timestamp": "12-28 09:33"
   },
   "IMX": {
     "label": "Bullish turn",
@@ -160,8 +160,8 @@
     "timestamp": "12-30 21:10"
   },
   "CRV": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 15:38"
+    "label": "Bullish turn",
+    "timestamp": "12-30 21:04"
   },
   "DYDX": {
     "label": "Bearish turn",
