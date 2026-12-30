@@ -5,7 +5,7 @@
   },
   "ETH": {
     "label": "Bearish turn",
-    "timestamp": "12-28 03:18"
+    "timestamp": "12-28 03:44"
   },
   "SOL": {
     "label": "Bearish turn",
@@ -13,7 +13,7 @@
   },
   "XRP": {
     "label": "Bearish turn",
-    "timestamp": "12-28 03:00"
+    "timestamp": "12-28 03:44"
   },
   "BNB": {
     "label": "Bearish turn",
@@ -33,7 +33,7 @@
   },
   "LINK": {
     "label": "Bullish turn",
-    "timestamp": "12-29 23:51"
+    "timestamp": "12-30 10:56"
   },
   "DOT": {
     "label": "Bullish turn",
@@ -64,12 +64,12 @@
     "timestamp": "12-30 03:21"
   },
   "ARB": {
-    "label": "Bullish turn",
-    "timestamp": "12-30 03:21"
+    "label": "Bearish turn",
+    "timestamp": "12-30 17:58"
   },
   "OP": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 17:12"
+    "label": "Bearish turn",
+    "timestamp": "12-30 17:33"
   },
   "SUI": {
     "label": "Bullish turn",
@@ -145,7 +145,7 @@
   },
   "HBAR": {
     "label": "Bearish turn",
-    "timestamp": "12-28 03:36"
+    "timestamp": "12-28 03:46"
   },
   "STX": {
     "label": "Bearish turn",
@@ -164,8 +164,8 @@
     "timestamp": "12-30 15:38"
   },
   "DYDX": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 23:33"
+    "label": "Bearish turn",
+    "timestamp": "12-30 18:13"
   },
   "GMX": {
     "label": "Bearish turn",
@@ -176,7 +176,7 @@
     "timestamp": "12-29 10:17"
   },
   "PYTH": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 11:31"
+    "label": "Bearish turn",
+    "timestamp": "12-30 20:42"
   }
 }
