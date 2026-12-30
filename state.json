@@ -13,27 +13,27 @@
   },
   "XRP": {
     "label": "Bearish turn",
-    "timestamp": "12-28 02:12"
+    "timestamp": "12-28 03:00"
   },
   "BNB": {
     "label": "Bearish turn",
-    "timestamp": "12-28 02:30"
+    "timestamp": "12-28 05:07"
   },
   "DOGE": {
     "label": "Bearish turn",
-    "timestamp": "12-28 02:12"
+    "timestamp": "12-28 07:31"
   },
   "ADA": {
     "label": "Bullish turn",
     "timestamp": "12-29 21:42"
   },
   "AVAX": {
-    "label": "Bullish turn",
-    "timestamp": "12-30 10:49"
+    "label": "Bearish turn",
+    "timestamp": "12-30 19:46"
   },
   "LINK": {
     "label": "Bullish turn",
-    "timestamp": "12-30 10:56"
+    "timestamp": "12-29 23:51"
   },
   "DOT": {
     "label": "Bullish turn",
@@ -96,8 +96,8 @@
     "timestamp": "12-29 15:04"
   },
   "AAVE": {
-    "label": "Bullish turn",
-    "timestamp": "12-30 05:30"
+    "label": "Bearish turn",
+    "timestamp": "12-30 19:30"
   },
   "RUNE": {
     "label": "Bullish turn",
@@ -128,8 +128,8 @@
     "timestamp": "12-29 20:03"
   },
   "GRT": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 01:36"
+    "label": "Bearish turn",
+    "timestamp": "12-30 14:15"
   },
   "ALGO": {
     "label": "Bearish turn",
@@ -145,7 +145,7 @@
   },
   "HBAR": {
     "label": "Bearish turn",
-    "timestamp": "12-28 02:41"
+    "timestamp": "12-28 03:36"
   },
   "STX": {
     "label": "Bearish turn",
@@ -156,12 +156,12 @@
     "timestamp": "12-30 13:40"
   },
   "LDO": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 17:37"
+    "label": "Bearish turn",
+    "timestamp": "12-30 21:10"
   },
   "CRV": {
-    "label": "Bullish turn",
-    "timestamp": "12-28 13:14"
+    "label": "Bearish turn",
+    "timestamp": "12-30 15:38"
   },
   "DYDX": {
     "label": "Bullish turn",
