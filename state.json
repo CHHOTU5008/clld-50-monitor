@@ -5,7 +5,7 @@
   },
   "ETH": {
     "label": "Bearish turn",
-    "timestamp": "12-28 06:45"
+    "timestamp": "12-28 07:34"
   },
   "SOL": {
     "label": "Bearish turn",
@@ -13,11 +13,11 @@
   },
   "XRP": {
     "label": "Bearish turn",
-    "timestamp": "12-28 06:03"
+    "timestamp": "12-28 07:59"
   },
   "BNB": {
     "label": "Bearish turn",
-    "timestamp": "12-28 06:39"
+    "timestamp": "12-28 07:54"
   },
   "DOGE": {
     "label": "Bearish turn",
@@ -33,7 +33,7 @@
   },
   "LINK": {
     "label": "Bullish turn",
-    "timestamp": "12-30 10:56"
+    "timestamp": "12-29 23:51"
   },
   "DOT": {
     "label": "Bullish turn",
@@ -68,12 +68,12 @@
     "timestamp": "12-30 17:58"
   },
   "OP": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 17:33"
+    "label": "Bullish turn",
+    "timestamp": "12-30 23:49"
   },
   "SUI": {
-    "label": "Bullish turn",
-    "timestamp": "12-28 12:49"
+    "label": "Bearish turn",
+    "timestamp": "12-30 19:46"
   },
   "SEI": {
     "label": "Bullish turn",
@@ -84,8 +84,8 @@
     "timestamp": "12-30 10:48"
   },
   "TIA": {
-    "label": "Bearish turn",
-    "timestamp": "12-28 20:36"
+    "label": "Bullish turn",
+    "timestamp": "12-30 11:24"
   },
   "FIL": {
     "label": "Bullish turn",
@@ -109,7 +109,7 @@
   },
   "GALA": {
     "label": "Bullish turn",
-    "timestamp": "12-28 06:02"
+    "timestamp": "12-28 07:47"
   },
   "TRX": {
     "label": "Bearish turn",
@@ -140,12 +140,12 @@
     "timestamp": "12-29 14:35"
   },
   "ICP": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 22:20"
+    "label": "Bullish turn",
+    "timestamp": "12-30 10:46"
   },
   "HBAR": {
-    "label": "Bearish turn",
-    "timestamp": "12-28 10:56"
+    "label": "Bullish turn",
+    "timestamp": "12-30 18:45"
   },
   "STX": {
     "label": "Bearish turn",
@@ -172,8 +172,8 @@
     "timestamp": "12-29 10:06"
   },
   "JUP": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 10:17"
+    "label": "Bearish turn",
+    "timestamp": "12-30 10:48"
   },
   "PYTH": {
     "label": "Bearish turn",
