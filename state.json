@@ -5,7 +5,7 @@
   },
   "ETH": {
     "label": "Bearish turn",
-    "timestamp": "12-28 16:48"
+    "timestamp": "12-28 16:44"
   },
   "SOL": {
     "label": "Bullish turn",
@@ -53,7 +53,7 @@
   },
   "ATOM": {
     "label": "Bullish turn",
-    "timestamp": "12-28 15:56"
+    "timestamp": "12-28 16:45"
   },
   "NEAR": {
     "label": "Bullish turn",
@@ -68,8 +68,8 @@
     "timestamp": "12-31 02:38"
   },
   "OP": {
-    "label": "Bullish turn",
-    "timestamp": "12-28 16:35"
+    "label": "Bearish turn",
+    "timestamp": "12-31 06:30"
   },
   "SUI": {
     "label": "Bullish turn",
@@ -81,7 +81,7 @@
   },
   "INJ": {
     "label": "Bullish turn",
-    "timestamp": "12-28 17:12"
+    "timestamp": "12-30 10:48"
   },
   "TIA": {
     "label": "Bullish turn",
@@ -124,8 +124,8 @@
     "timestamp": "12-29 08:39"
   },
   "RENDER": {
-    "label": "Bearish turn",
-    "timestamp": "12-29 20:03"
+    "label": "Bullish turn",
+    "timestamp": "12-31 03:30"
   },
   "GRT": {
     "label": "Bearish turn",
@@ -148,8 +148,8 @@
     "timestamp": "12-30 18:45"
   },
   "STX": {
-    "label": "Bearish turn",
-    "timestamp": "12-28 17:39"
+    "label": "Bullish turn",
+    "timestamp": "12-31 05:33"
   },
   "IMX": {
     "label": "Bullish turn",
