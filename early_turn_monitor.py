@@ -144,7 +144,7 @@ def generate_alert_card(
 
 
 def send_telegram_photo(image_bytes: bytes, caption_html: str) -> None:
-    tg_base = "https://" + "api.telegram.org"
+    tg_base = "https://" + "api." + "telegram.org"
     url = f"{tg_base}/bot{BOT_TOKEN}/sendPhoto"
     boundary = f"----Boundary{uuid.uuid4().hex}"
 
@@ -165,9 +165,9 @@ def send_telegram_photo(image_bytes: bytes, caption_html: str) -> None:
     try:
         req = urllib.request.Request(url, data=body, headers=headers, method="POST")
         with urllib.request.urlopen(req, timeout=20) as resp:
-            print(f"Telegram photo sent! HTTP status: {resp.status}")
+            print(f"SUCCESS: Telegram photo sent! HTTP status: {resp.status}")
     except Exception as exc:
-        print(f"Telegram photo send error: {exc}")
+        print(f"ERROR: Telegram photo send failed: {exc}")
 
 
 def load_state() -> dict:
@@ -233,7 +233,7 @@ def parse_cards(page_text: str):
 
 
 async def check_coin(semaphore: asyncio.Semaphore, context, coin: str):
-    cg_base = "https://" + "https://coinglass.com"
+    cg_base = "https://" + "www." + "coinglass.com"
     url = f"{cg_base}/liquidation-levels/{coin}"
     async with semaphore:
         page = await context.new_page()
