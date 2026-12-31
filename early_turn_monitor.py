@@ -3,7 +3,6 @@ import io
 import json
 import os
 import re
-import urllib.parse
 import urllib.request
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -166,8 +165,7 @@ def send_telegram_photo(image_bytes: bytes, caption_html: str) -> None:
     try:
         req = urllib.request.Request(url, data=body, headers=headers, method="POST")
         with urllib.request.urlopen(req, timeout=20) as resp:
-            if resp.status != 200:
-                print(f"Telegram Photo HTTP status: {resp.status}")
+            print(f"Telegram photo sent! HTTP status: {resp.status}")
     except Exception as exc:
         print(f"Telegram photo send error: {exc}")
 
