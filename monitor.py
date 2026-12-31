@@ -9,12 +9,18 @@ from pathlib import Path
 from playwright.async_api import async_playwright
 
 COINS = [
+    "XAU", "XAG",
     "BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "AVAX", "LINK", "DOT",
     "LTC", "BCH", "UNI", "ATOM", "NEAR", "APT", "ARB", "OP", "SUI", "SEI",
     "INJ", "TIA", "FIL", "ETC", "AAVE", "MKR", "RUNE", "SAND", "GALA", "TRX",
     "TON", "SHIB", "PEPE", "WIF", "BONK", "FET", "RENDER", "GRT", "ALGO", "VET",
     "ICP", "HBAR", "STX", "IMX", "LDO", "CRV", "DYDX", "GMX", "JUP", "PYTH",
 ]
+
+DISPLAY_NAMES = {
+    "XAU": "GOLD (XAU)",
+    "XAG": "SILVER (XAG)",
+}
 
 STATE_FILE = Path("state.json")
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
@@ -25,6 +31,7 @@ SIGNAL_PATTERN = re.compile(
     r"(Bullish\s*turn|Bearish\s*turn|Bullish\s*lean|Bearish\s*lean|Neutral[^\d\n]{0,15})\s*(\d{1,2}-\d{1,2}\s+\d{1,2}:\d{2})",
     re.IGNORECASE,
 )
+
 
 def send_telegram(text: str) -> None:
     tg_base = "https://" + "api.telegram.org"
@@ -38,6 +45,7 @@ def send_telegram(text: str) -> None:
     except Exception as exc:
         print(f"Telegram send error: {exc}")
 
+
 def load_state() -> dict:
     if STATE_FILE.exists():
         try:
@@ -47,8 +55,10 @@ def load_state() -> dict:
             return {}
     return {}
 
+
 def save_state(state: dict) -> None:
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
+
 
 def utc_to_ist(ts_str: str) -> str:
     clean_ts = " ".join(ts_str.split())
@@ -56,6 +66,7 @@ def utc_to_ist(ts_str: str) -> str:
     dt = datetime.strptime(f"{year}-{clean_ts}", "%Y-%m-%d %H:%M")
     ist_dt = dt + timedelta(hours=5, minutes=30)
     return ist_dt.strftime("%m-%d %H:%M")
+
 
 def extract_signal_and_time(page_text: str):
     start = page_text.find("CLLD")
@@ -67,8 +78,9 @@ def extract_signal_and_time(page_text: str):
     timestamp = utc_to_ist(match.group(2))
     return {"label": label, "timestamp": timestamp}
 
+
 async def check_coin(semaphore: asyncio.Semaphore, context, coin: str):
-    cg_base = "https://" + "www.coinglass.com"
+    cg_base = "https://" + "https://coinglass.com"
     url = f"{cg_base}/liquidation-levels/{coin}"
     async with semaphore:
         page = await context.new_page()
@@ -88,6 +100,7 @@ async def check_coin(semaphore: asyncio.Semaphore, context, coin: str):
             return coin, None
         finally:
             await page.close()
+
 
 async def main() -> None:
     state = load_state()
@@ -110,12 +123,13 @@ async def main() -> None:
         if not current:
             continue
         prev = state.get(coin)
+        name = DISPLAY_NAMES.get(coin, coin)
         if prev is None:
             state[coin] = current
         elif prev.get("label", "").lower() != current["label"].lower():
             state[coin] = current
             changed_alerts.append(
-                f"{coin}: {prev['label']} ({prev['timestamp']} IST) -> {current['label']} ({current['timestamp']} IST)"
+                f"{name}: {prev['label']} ({prev['timestamp']} IST) -> {current['label']} ({current['timestamp']} IST)"
             )
         else:
             state[coin] = current
@@ -127,7 +141,8 @@ async def main() -> None:
         for i in range(0, len(msg), 3800):
             send_telegram(msg[i : i + 3800])
     else:
-        print(f"[{now_ist}] No new label changes across {len(COINS)} coins.")
+        print(f"[{now_ist}] No new label changes across {len(COINS)} assets.")
+
 
 if __name__ == "__main__":
     asyncio.run(main())
