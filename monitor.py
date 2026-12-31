@@ -1,12 +1,12 @@
+import asyncio
 import json
 import os
 import re
-import time
 import urllib.parse
 import urllib.request
-from datetime import datetime, timedelta
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
-from playwright.sync_api import sync_playwright
+from playwright.async_api import async_playwright
 
 COINS = [
     "BTC", "ETH", "SOL", "XRP", "BNB", "DOGE", "ADA", "AVAX", "LINK", "DOT",
@@ -19,6 +19,7 @@ COINS = [
 STATE_FILE = Path("state.json")
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
+IST = timezone(timedelta(hours=5, minutes=30))
 
 SIGNAL_PATTERN = re.compile(
     r"(Bullish\s*turn|Bearish\s*turn|Bullish\s*lean|Bearish\s*lean|Neutral[^\d\n]{0,15})\s*(\d{1,2}-\d{1,2}\s+\d{1,2}:\d{2})",
@@ -26,14 +27,23 @@ SIGNAL_PATTERN = re.compile(
 )
 
 def send_telegram(text: str) -> None:
-    base = "https://" + "api." + "telegram.org"
-    url = f"{base}/bot{BOT_TOKEN}/sendMessage"
-    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": text}).encode()
-    urllib.request.urlopen(url, data=data, timeout=15)
+    url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
+    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": text}).encode("utf-8")
+    try:
+        req = urllib.request.Request(url, data=data, method="POST")
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            if resp.status != 200:
+                print(f"Telegram HTTP status: {resp.status}")
+    except Exception as exc:
+        print(f"Telegram send error: {exc}")
 
 def load_state() -> dict:
     if STATE_FILE.exists():
-        return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        try:
+            return json.loads(STATE_FILE.read_text(encoding="utf-8"))
+        except Exception as exc:
+            print(f"State load warning: {exc}")
+            return {}
     return {}
 
 def save_state(state: dict) -> None:
@@ -41,14 +51,14 @@ def save_state(state: dict) -> None:
 
 def utc_to_ist(ts_str: str) -> str:
     clean_ts = " ".join(ts_str.split())
-    year = datetime.utcnow().year
+    year = datetime.now(timezone.utc).year
     dt = datetime.strptime(f"{year}-{clean_ts}", "%Y-%m-%d %H:%M")
     ist_dt = dt + timedelta(hours=5, minutes=30)
     return ist_dt.strftime("%m-%d %H:%M")
 
 def extract_signal_and_time(page_text: str):
     start = page_text.find("CLLD")
-    block = page_text[start : start + 300] if start != -1 else page_text
+    block = page_text[start : start + 350] if start != -1 else page_text
     match = SIGNAL_PATTERN.search(block)
     if not match:
         return None
@@ -56,48 +66,66 @@ def extract_signal_and_time(page_text: str):
     timestamp = utc_to_ist(match.group(2))
     return {"label": label, "timestamp": timestamp}
 
-def main() -> None:
+async def check_coin(semaphore: asyncio.Semaphore, context, coin: str):
+    url = f"https://coinglass.com{coin}"
+    async with semaphore:
+        page = await context.new_page()
+        await page.route(
+            "**/*",
+            lambda route: route.abort()
+            if route.request.resource_type in ["image", "media", "font", "stylesheet"]
+            else route.continue_(),
+        )
+        try:
+            await page.goto(url, wait_until="domcontentloaded", timeout=20000)
+            await page.wait_for_timeout(2000)
+            body_text = await page.inner_text("body")
+            return coin, extract_signal_and_time(body_text)
+        except Exception as exc:
+            print(f"{coin} error: {exc}")
+            return coin, None
+        finally:
+            await page.close()
+
+async def main() -> None:
     state = load_state()
     changed_alerts = []
-    site = "https://" + "www." + "coinglass.com"
+    now_ist = datetime.now(IST).strftime("%m-%d %H:%M IST")
 
-    with sync_playwright() as p:
-        browser = p.chromium.launch(headless=True)
-        context = browser.new_context(
+    async with async_playwright() as p:
+        browser = await p.chromium.launch(headless=True)
+        context = await browser.new_context(
             user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36",
-            viewport={"width": 1440, "height": 900},
+            viewport={"width": 1280, "height": 800},
+            timezone_id="UTC",
         )
-        page = context.new_page()
+        semaphore = asyncio.Semaphore(5)
+        tasks = [check_coin(semaphore, context, coin) for coin in COINS]
+        results = await asyncio.gather(*tasks)
+        await browser.close()
 
-        for coin in COINS:
-            url = f"{site}/liquidation-levels/{coin}"
-            try:
-                page.goto(url, wait_until="domcontentloaded", timeout=25000)
-                page.wait_for_timeout(3000)
-                current = extract_signal_and_time(page.inner_text("body"))
-                if not current:
-                    continue
-
-                prev = state.get(coin)
-                if prev != current:
-                    state[coin] = current
-                    if prev is not None:
-                        changed_alerts.append(
-                            f"{coin}: {prev['label']} ({prev['timestamp']} IST) -> {current['label']} ({current['timestamp']} IST)"
-                        )
-            except Exception as exc:
-                print(f"{coin} error: {exc}")
-
-            time.sleep(1.0)
-
-        browser.close()
+    for coin, current in results:
+        if not current:
+            continue
+        prev = state.get(coin)
+        if prev is None:
+            state[coin] = current
+        elif prev.get("label", "").lower() != current["label"].lower():
+            state[coin] = current
+            changed_alerts.append(
+                f"{coin}: {prev['label']} ({prev['timestamp']} IST) -> {current['label']} ({current['timestamp']} IST)"
+            )
+        else:
+            state[coin] = current
 
     save_state(state)
 
     if changed_alerts:
-        msg = "CLLD Signal Update (IST):\n" + "\n".join(changed_alerts)
+        msg = f"CLLD Signal Update (Checked: {now_ist}):\n" + "\n".join(changed_alerts)
         for i in range(0, len(msg), 3800):
             send_telegram(msg[i : i + 3800])
+    else:
+        print(f"[{now_ist}] No new label changes across {len(COINS)} coins.")
 
 if __name__ == "__main__":
-    main()
+    asyncio.run(main())
