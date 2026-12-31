@@ -4,12 +4,12 @@
     "timestamp": "12-30 00:51"
   },
   "ETH": {
-    "label": "Bearish turn",
-    "timestamp": "12-28 10:17"
+    "label": "Bullish turn",
+    "timestamp": "12-31 04:27"
   },
   "SOL": {
-    "label": "Bearish turn",
-    "timestamp": "12-29 11:13"
+    "label": "Bullish turn",
+    "timestamp": "12-31 03:25"
   },
   "XRP": {
     "label": "Bearish turn",
@@ -21,7 +21,7 @@
   },
   "DOGE": {
     "label": "Bearish turn",
-    "timestamp": "12-28 10:37"
+    "timestamp": "12-28 12:03"
   },
   "ADA": {
     "label": "Bullish turn",
@@ -53,23 +53,23 @@
   },
   "ATOM": {
     "label": "Bullish turn",
-    "timestamp": "12-28 10:18"
+    "timestamp": "12-28 11:49"
   },
   "NEAR": {
     "label": "Bullish turn",
-    "timestamp": "12-29 20:04"
+    "timestamp": "12-28 11:42"
   },
   "APT": {
     "label": "Bullish turn",
     "timestamp": "12-30 03:21"
   },
   "ARB": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 17:58"
+    "label": "Bullish turn",
+    "timestamp": "12-31 02:38"
   },
   "OP": {
     "label": "Bullish turn",
-    "timestamp": "12-30 23:49"
+    "timestamp": "12-29 17:12"
   },
   "SUI": {
     "label": "Bearish turn",
@@ -88,16 +88,16 @@
     "timestamp": "12-30 11:24"
   },
   "FIL": {
-    "label": "Bullish turn",
-    "timestamp": "12-29 22:07"
+    "label": "Bearish turn",
+    "timestamp": "12-30 12:06"
   },
   "ETC": {
     "label": "Bullish turn",
     "timestamp": "12-30 16:47"
   },
   "AAVE": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 19:30"
+    "label": "Bullish turn",
+    "timestamp": "12-31 02:33"
   },
   "RUNE": {
     "label": "Bullish turn",
@@ -156,8 +156,8 @@
     "timestamp": "12-30 13:40"
   },
   "LDO": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 21:10"
+    "label": "Bullish turn",
+    "timestamp": "12-31 00:54"
   },
   "CRV": {
     "label": "Bullish turn",
@@ -176,7 +176,7 @@
     "timestamp": "12-30 10:48"
   },
   "PYTH": {
-    "label": "Bearish turn",
-    "timestamp": "12-30 20:42"
+    "label": "Bullish turn",
+    "timestamp": "12-31 03:26"
   }
 }
