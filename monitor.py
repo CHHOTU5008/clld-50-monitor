@@ -27,7 +27,8 @@ SIGNAL_PATTERN = re.compile(
 )
 
 def send_telegram(text: str) -> None:
-    url = f"https://telegram.org{BOT_TOKEN}/sendMessage"
+    tg_base = "https://" + "api.telegram.org"
+    url = f"{tg_base}/bot{BOT_TOKEN}/sendMessage"
     data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": text}).encode("utf-8")
     try:
         req = urllib.request.Request(url, data=data, method="POST")
@@ -67,7 +68,8 @@ def extract_signal_and_time(page_text: str):
     return {"label": label, "timestamp": timestamp}
 
 async def check_coin(semaphore: asyncio.Semaphore, context, coin: str):
-    url = f"https://coinglass.com{coin}"
+    cg_base = "https://" + "www.coinglass.com"
+    url = f"{cg_base}/liquidation-levels/{coin}"
     async with semaphore:
         page = await context.new_page()
         await page.route(
