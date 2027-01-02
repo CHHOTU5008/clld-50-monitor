@@ -1,1 +1,52 @@
-{}
+{
+  "LTC": {
+    "price": "38.11",
+    "short_zone": "39.09 \u2013 39.19",
+    "short_dist": 2.7,
+    "short_str": 162,
+    "long_zone": "37.56 \u2013 37.95",
+    "long_dist": 0.99,
+    "long_str": 113,
+    "clld": -426,
+    "change_1h": -104,
+    "last_alert_type": null
+  },
+  "FET": {
+    "price": "0.06774",
+    "short_zone": "0.06918 \u2013 0.06954",
+    "short_dist": 2.44,
+    "short_str": 157,
+    "long_zone": "0.06630 \u2013 0.06701",
+    "long_dist": 1.58,
+    "long_str": 307,
+    "clld": -31,
+    "change_1h": -13,
+    "last_alert_type": null
+  },
+  "GRT": {
+    "price": "0.01239",
+    "short_zone": "0.01268 \u2013 0.01273",
+    "short_dist": 2.55,
+    "short_str": 67,
+    "long_zone": "0.01216 \u2013 0.01219",
+    "long_dist": 1.72,
+    "long_str": 135,
+    "clld": -23,
+    "change_1h": 26,
+    "last_alert_type": null
+  },
+  "PYTH": {
+    "price": "0.03646",
+    "short_zone": "0.03767 \u2013 0.03798",
+    "short_dist": 3.75,
+    "short_str": 245,
+    "long_zone": "0.03572 \u2013 0.03600",
+    "long_dist": 1.64,
+    "long_str": 267,
+    "clld": 406,
+    "change_1h": 54,
+    "last_alert_type": null
+  },
+  "_last_checked_ist": "01-02 14:23 IST",
+  "_parsed_count": "4/52"
+}
