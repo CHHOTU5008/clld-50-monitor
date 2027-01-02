@@ -113,7 +113,10 @@ async def check_coin(sem, ctx, coin):
             if await btn.count() > 0:
                 await btn.first.click()
                 await p.wait_for_timeout(2000)
-            d = parse_cards(await p.inner_text("body")) or (await p.wait_for_timeout(2000) or parse_cards(await p.inner_text("body")))
+            d = parse_cards(await p.inner_text("body"))
+            if not d:
+                await p.wait_for_timeout(2000)
+                d = parse_cards(await p.inner_text("body"))
             return coin, d
         except Exception:
             return coin, None
@@ -127,7 +130,8 @@ async def main():
     async with async_playwright() as p:
         br = await p.chromium.launch(headless=True)
         ctx = await br.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36", viewport={"width": 1440, "height": 900})
-        res = await asyncio.gather(*[check_coin(asyncio.Semaphore(2), ctx, c) for c in ASSETS])
+        sem = asyncio.Semaphore(2)
+        res = await asyncio.gather(*[check_coin(sem, ctx, c) for c in ASSETS])
         await br.close()
     for coin, curr in res:
         if not curr: continue
@@ -151,5 +155,8 @@ async def main():
     for img, cap in alerts:
         send_photo(img, cap)
         await asyncio.sleep(0.5)
+    if not alerts and isinstance(state.get("BTC"), dict):
+        pl = plan(True, state["BTC"])
+        send_photo(card(True, "BTC", state["BTC"], pl, -15, now), f"🧪 <b>TEST CARD (R:R 1:{pl['rr']} | 20x Margin: ${pl['mrg']})</b> — नया लेआउट चेक करें! ({now})")
 
 asyncio.run(main())
