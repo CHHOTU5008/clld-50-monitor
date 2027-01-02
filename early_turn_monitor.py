@@ -1,4 +1,4 @@
-import asyncio, io, json, os, re, urllib.request, uuid
+import asyncio, io, json, os, re, urllib.parse, urllib.request, uuid
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
@@ -79,6 +79,12 @@ def send_photo(img_b, cap):
     try: urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={bnd}"}, method="POST"), timeout=20)
     except Exception as e: print("TG_ERR:", e)
 
+def send_text(txt):
+    url = "https://" + "api." + "telegram.org" + f"/bot{BOT_TOKEN}/sendMessage"
+    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": txt, "parse_mode": "HTML"}).encode()
+    try: urllib.request.urlopen(urllib.request.Request(url, data=data, method="POST"), timeout=15)
+    except Exception as e: print("TG_TXT_ERR:", e)
+
 def cnum(s):
     return float(s.replace("−", "-").replace("–", "-").replace(",", "").replace("%", "").strip())
 
@@ -115,7 +121,8 @@ async def check_coin(sem, ctx, coin):
 
 async def main():
     state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
-    alerts, parsed, now = [], 0, datetime.now(IST).strftime("%m-%d %H:%M IST")
+    dt_now = datetime.now(IST)
+    alerts, parsed, now = [], 0, dt_now.strftime("%m-%d %H:%M IST")
     async with async_playwright() as p:
         br = await p.chromium.launch(headless=True)
         ctx = await br.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36", viewport={"width": 1440, "height": 900})
@@ -137,13 +144,9 @@ async def main():
         curr["last_alert_type"] = sig if sig else (prev.get("last_alert_type") if isinstance(prev, dict) else None)
         state[coin] = curr
     state["_last_checked_ist"], state["_parsed_count"] = now, f"{parsed}/{len(ASSETS)}"
+    hb_slot = f"{dt_now.strftime('%Y-%m-%d')}-{dt_now.hour // 6}"
+    if state.get("_last_hb") != hb_slot:
+        state["_last_hb"] = hb_slot
+        send_text(f"🤖 <b>Early Turn Bot Active</b> ({now}) — <code>{parsed}/{len(ASSETS)}</code> assets scanned on 7D-3m.")
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
     print(f"[{now}] Parsed {parsed}/{len(ASSETS)} assets.")
-    for img, cap in alerts:
-        send_photo(img, cap)
-        await asyncio.sleep(0.5)
-    if isinstance(state.get("BTC"), dict):
-        pl = plan(False, state["BTC"])
-        send_photo(card(False, "BTC", state["BTC"], pl, 18, now), f"🧪 <b>BTC BEARISH TEST</b> (20x | $1 SL)\n🎯 Entry: <code>${pl['ent']}</code> | 🛑 SL: <code>${pl['sl']}</code> ({pl['slp']}%)\n💵 Margin: <code>${pl['mrg']}</code> | 🏆 TP1: <code>${pl['tp1']}</code> | TP2: <code>${pl['tp2']}</code> (1:{pl['rr']} | +${pl['prof']})")
-
-asyncio.run(main())
