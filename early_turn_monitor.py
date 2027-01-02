@@ -10,7 +10,7 @@ ASSETS = [
     "ATOM", "NEAR", "APT", "ARB", "OP", "SUI", "SEI", "INJ", "TIA", "FIL",
     "ETC", "AAVE", "MKR", "RUNE", "SAND", "GALA", "TRX", "TON", "SHIB", "PEPE",
     "WIF", "BONK", "FET", "RENDER", "GRT", "ALGO", "VET", "ICP", "HBAR", "STX",
-    "IMX", "LDO", "CRV", "DYDX", "GMX", "JUP", "PYTH", "NEAR", "OP", "ARB",
+    "IMX", "LDO", "CRV", "DYDX", "GMX", "JUP", "PYTH",
 ]
 ASSETS = list(dict.fromkeys(ASSETS))
 
@@ -171,9 +171,5 @@ async def main() -> None:
     for img, cap in alerts:
         send_telegram_photo(img, cap)
         await asyncio.sleep(0.5)
-    if not alerts:
-        sc = "BTC" if "BTC" in state else "BTC"
-        sd = state.get(sc, {"price": "95,000.0", "short_zone": "96,000 - 96,500", "short_dist": 0.8, "short_str": 300, "long_zone": "94,200 - 94,500", "long_dist": 0.5, "long_str": 410, "clld": -250, "change_1h": 15})
-        send_telegram_photo(generate_alert_card(True, sc, sd, -12, now_ist), f"🧪 <b>TEST ALERT:</b> Telegram कनेक्शन और हरा कार्ड 100% चालू है! ({now_ist})")
 
 asyncio.run(main())
