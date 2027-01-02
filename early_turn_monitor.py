@@ -81,7 +81,8 @@ def generate_alert_card(is_bullish: bool, coin: str, curr: dict, prev_ch: int, n
     return buf.getvalue()
 
 def send_telegram_photo(image_bytes: bytes, caption_html: str) -> None:
-    url = "https://" + "api.telegram.org" + f"/bot{BOT_TOKEN}/sendPhoto"
+    tg_host = "api." + "telegram.org"
+    url = f"https://{tg_host}/bot{BOT_TOKEN}/sendPhoto"
     bnd = f"----Boundary{uuid.uuid4().hex}"
     parts = [
         f'--{bnd}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{CHAT_ID}\r\n'.encode(),
@@ -122,7 +123,8 @@ def parse_cards(txt: str):
         return None
 
 async def check_coin(sem: asyncio.Semaphore, ctx, coin: str):
-    url = "https://" + "https://coinglass.com" + f"/liquidation-levels/{coin}"
+    cg_host = "www." + "coinglass.com"
+    url = f"https://{cg_host}/liquidation-levels/{coin}"
     async with sem:
         page = await ctx.new_page()
         await page.route("**/*", lambda r: r.abort() if r.request.resource_type in ["image", "media", "font", "stylesheet"] else r.continue_())
@@ -166,6 +168,8 @@ async def main() -> None:
                 alerts.append((generate_alert_card(False, coin, curr, p_ch, now_ist), f"🔴 <b>BEARISH TURN — <code>{lbl}</code></b> (7D-3m)\n💰 Price: <code>${curr['price']}</code> | 🧲 Short Magnet: <code>{curr['short_zone']}</code> (+{curr['short_dist']}%)"))
         curr["last_alert_type"] = sig if sig else (prev.get("last_alert_type") if prev else None)
         state[coin] = curr
+    state["_last_checked_ist"] = now_ist
+    state["_parsed_count"] = f"{parsed}/{len(ASSETS)}"
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
     print(f"[{now_ist}] Parsed {parsed}/{len(ASSETS)} assets on 7D-3m.")
     for img, cap in alerts:
