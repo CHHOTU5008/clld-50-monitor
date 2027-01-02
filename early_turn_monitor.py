@@ -127,19 +127,23 @@ async def check_coin(sem: asyncio.Semaphore, ctx, coin: str):
     url = f"https://{cg_host}/liquidation-levels/{coin}"
     async with sem:
         page = await ctx.new_page()
-        await page.route("**/*", lambda r: r.abort() if r.request.resource_type in ["image", "media", "font", "stylesheet"] else r.continue_())
         try:
             await page.goto(url, wait_until="domcontentloaded", timeout=25000)
-            await page.wait_for_selector("text=Last price", timeout=15000)
+            await page.wait_for_timeout(2500)
             btn = page.get_by_text("7D - 3m", exact=True)
             if await btn.count() > 0:
                 await btn.first.click()
-                await page.wait_for_timeout(1800)
-            return coin, parse_cards(await page.inner_text("body"))
+                await page.wait_for_timeout(2000)
+            data = parse_cards(await page.inner_text("body"))
+            if not data:
+                await page.wait_for_timeout(2000)
+                data = parse_cards(await page.inner_text("body"))
+            return coin, data
         except Exception:
             return coin, None
         finally:
             await page.close()
+            await asyncio.sleep(0.5)
 
 async def main() -> None:
     state = json.loads(STATE_FILE.read_text(encoding="utf-8")) if STATE_FILE.exists() else {}
@@ -147,8 +151,11 @@ async def main() -> None:
     now_ist = datetime.now(IST).strftime("%m-%d %H:%M IST")
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
-        ctx = await browser.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36", viewport={"width": 1280, "height": 800})
-        sem = asyncio.Semaphore(3)
+        ctx = await browser.new_context(
+            user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/126.0.0.0 Safari/537.36",
+            viewport={"width": 1440, "height": 900},
+        )
+        sem = asyncio.Semaphore(2)
         results = await asyncio.gather(*[check_coin(sem, ctx, c) for c in ASSETS])
         await browser.close()
     for coin, curr in results:
