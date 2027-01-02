@@ -18,88 +18,87 @@ STATE_FILE = Path("early_state.json")
 BOT_TOKEN = os.environ["TELEGRAM_BOT_TOKEN"]
 CHAT_ID = os.environ["TELEGRAM_CHAT_ID"]
 IST = timezone(timedelta(hours=5, minutes=30))
-MAX_MAGNET_DIST_PCT, MIN_MAGNET_STRENGTH = 1.0, 150
-FIXED_RISK_USD, LEVERAGE = 1.0, 20
+MAX_DIST, MIN_STR, RISK_USD, LEV = 1.0, 150, 1.0, 20
 
-def get_font(size: int, bold: bool = False):
-    paths = [
-        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
-        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if bold else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
-    ]
-    for p in paths:
+def get_font(sz: int, b: bool = False):
+    for p in [
+        "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",
+        "/usr/share/fonts/truetype/liberation/LiberationSans-Bold.ttf" if b else "/usr/share/fonts/truetype/liberation/LiberationSans-Regular.ttf",
+    ]:
         if os.path.exists(p):
-            return ImageFont.truetype(p, size=size)
+            return ImageFont.truetype(p, size=sz)
     return ImageFont.load_default()
 
-def fmt_price(val: float) -> str:
-    if val >= 1000:
-        return f"{val:,.2f}"
-    return f"{val:,.4f}" if val >= 1 else f"{val:.6f}"
+def fprice(v: float) -> str:
+    return f"{v:,.2f}" if v >= 1000 else (f"{v:,.4f}" if v >= 1 else f"{v:.6f}")
 
-def parse_zone(z: str):
+def pzone(z: str):
     p = re.split(r"\s*[–-]\s*", z.strip())
-    lo = float(p[0].replace(",", "").strip())
-    hi = float(p[1].replace(",", "").strip()) if len(p) > 1 else lo
-    return min(lo, hi), max(lo, hi)
+    a = float(p[0].replace(",", "").strip())
+    b = float(p[1].replace(",", "").strip()) if len(p) > 1 else a
+    return min(a, b), max(a, b)
 
-def calc_plan(is_bull: bool, curr: dict) -> dict:
-    entry = float(curr["price"].replace(",", "").strip())
-    l_lo, l_hi = parse_zone(curr["long_zone"])
-    s_lo, s_hi = parse_zone(curr["short_zone"])
-    if is_bull:
-        sl = l_lo * 0.997 if (l_lo * 0.997) < entry else entry * 0.992
-        risk = entry - sl
-        sl_pct = (risk / entry) * 100.0
-        tp1 = entry + (risk * 1.2)
-        tp2 = s_lo if s_lo > entry else entry + (risk * 2.0)
-        rr = (tp2 - entry) / risk if risk > 0 else 2.0
+def calc_plan(bull: bool, c: dict) -> dict:
+    ent = float(c["price"].replace(",", "").strip())
+    llo, _ = pzone(c["long_zone"])
+    _, shi = pzone(c["short_zone"])
+    if bull:
+        sl = llo * 0.997 if (llo * 0.997) < ent else ent * 0.992
+        rk = ent - sl
+        slp = (rk / ent) * 100.0
+        tp1 = ent + rk * 1.2
+        tp2 = pzone(c["short_zone"])[0]
+        if tp2 <= ent:
+            tp2 = ent + rk * 2.0
+        rr = (tp2 - ent) / rk if rk > 0 else 2.0
     else:
-        sl = s_hi * 1.003 if (s_hi * 1.003) > entry else entry * 1.008
-        risk = sl - entry
-        sl_pct = (risk / entry) * 100.0
-        tp1 = entry - (risk * 1.2)
-        tp2 = l_hi if l_hi < entry else entry - (risk * 2.0)
-        rr = (entry - tp2) / risk if risk > 0 else 2.0
-    pos_usd = FIXED_RISK_USD / (sl_pct / 100.0) if sl_pct > 0 else 20.0
+        sl = shi * 1.003 if (shi * 1.003) > ent else ent * 1.008
+        rk = sl - ent
+        slp = (rk / ent) * 100.0
+        tp1 = ent - rk * 1.2
+        tp2 = pzone(c["long_zone"])[1]
+        if tp2 >= ent:
+            tp2 = ent - rk * 2.0
+        rr = (ent - tp2) / rk if rk > 0 else 2.0
+    pos = RISK_USD / (slp / 100.0) if slp > 0 else 20.0
     return {
-        "entry": fmt_price(entry), "sl": fmt_price(sl), "sl_pct": round(sl_pct, 2),
-        "tp1": fmt_price(tp1), "tp2": fmt_price(tp2), "rr": round(rr, 1),
-        "profit": round(FIXED_RISK_USD * rr, 2), "margin": round(pos_usd / LEVERAGE, 2),
-        "pos": round(pos_usd, 1),
+        "ent": fprice(ent), "sl": fprice(sl), "slp": round(slp, 2),
+        "tp1": fprice(tp1), "tp2": fprice(tp2), "rr": round(rr, 1),
+        "prof": round(RISK_USD * rr, 2), "mrg": round(pos / LEV, 2), "pos": round(pos, 1),
     }
 
-def make_card(is_bull: bool, coin: str, curr: dict, plan: dict, p_ch: int, now_ist: str) -> bytes:
+def make_card(bull: bool, coin: str, c: dict, pl: dict, pch: int, now_ist: str) -> bytes:
     w, h = 860, 620
-    lbl_name = DISPLAY_NAMES.get(coin, f"{coin}USDT")
-    if is_bull:
-        bg_c, brd_c, bdg_bg, bdg_txt = (6, 44, 26), (0, 230, 118), (0, 200, 95), (5, 25, 14)
-        crd_bg, crd_brd, acc_c = (12, 68, 41), (24, 120, 74), (105, 255, 175)
-        title, ch_v, tp2_l = "BULLISH TURN (LONG)", f"{p_ch} -> +{curr['change_1h']}", "5. TARGET 2 (SHORT MAG)"
+    lbl_n = DISPLAY_NAMES.get(coin, f"{coin}USDT")
+    if bull:
+        bg, brd, bbg, btx = (6, 44, 26), (0, 230, 118), (0, 200, 95), (5, 25, 14)
+        cbg, cbrd, acc = (12, 68, 41), (24, 120, 74), (105, 255, 175)
+        ttl, chv, t2l = "BULLISH TURN (LONG)", f"{pch} -> +{c['change_1h']}", "5. TARGET 2 (SHORT MAG)"
     else:
-        bg_c, brd_c, bdg_bg, bdg_txt = (52, 10, 18), (255, 59, 92), (245, 45, 78), (255, 255, 255)
-        crd_bg, crd_brd, acc_c = (82, 18, 30), (145, 34, 54), (255, 145, 162)
-        title, ch_v, tp2_l = "BEARISH TURN (SHORT)", f"{p_ch:+d} -> {curr['change_1h']}", "5. TARGET 2 (LONG MAG)"
-    img = Image.new("RGB", (w, h), color=bg_c)
+        bg, brd, bbg, btx = (52, 10, 18), (255, 59, 92), (245, 45, 78), (255, 255, 255)
+        cbg, cbrd, acc = (82, 18, 30), (145, 34, 54), (255, 145, 162)
+        ttl, chv, t2l = "BEARISH TURN (SHORT)", f"{pch:+d} -> {c['change_1h']}", "5. TARGET 2 (LONG MAG)"
+    img = Image.new("RGB", (w, h), color=bg)
     d = ImageDraw.Draw(img)
-    d.rounded_rectangle([(10, 10), (w - 10, h - 10)], radius=24, outline=brd_c, width=4)
-    fc = get_font(36 if len(lbl_name) > 9 else 42, True)
+    d.rounded_rectangle([(10, 10), (w - 10, h - 10)], radius=24, outline=brd, width=4)
+    fc = get_font(36 if len(lbl_n) > 9 else 42, True)
     ft, fs, fl, fv = get_font(28, True), get_font(18, False), get_font(16, True), get_font(24, True)
-    bb = d.textbbox((0, 0), f" {lbl_name} ", font=fc)
-    d.rounded_rectangle([(32, 26), (64 + bb[2] - bb[0], 90)], radius=16, fill=bdg_bg)
-    d.text((48, 36), lbl_name, font=fc, fill=bdg_txt)
-    d.text((w - 375, 28), title, font=ft, fill=brd_c)
+    bb = d.textbbox((0, 0), f" {lbl_n} ", font=fc)
+    d.rounded_rectangle([(32, 26), (64 + bb[2] - bb[0], 90)], radius=16, fill=bbg)
+    d.text((48, 36), lbl_n, font=fc, fill=btx)
+    d.text((w - 375, 28), ttl, font=ft, fill=brd)
     d.text((w - 375, 66), f"7D - 3m  |  {now_ist}", font=fs, fill=(225, 235, 230))
     boxes = [
-        (32, 114, 418, 256, "1. SUGGESTED ENTRY", f"${plan['entry']}", "Single Market Entry"),
-        (442, 114, 828, 256, "2. STOP-LOSS ($1 RISK)", f"${plan['sl']}", f"SL Distance: {plan['sl_pct']}%"),
-        (32, 276, 418, 418, "3. ENTRY MARGIN (20X)", f"${plan['margin']} USDT", f"Pos: ${plan['pos']} | Max Loss: $1"),
-        (442, 276, 828, 418, "4. TARGET 1 (SAFE 1.2R)", f"${plan['tp1']}", "Book 50% & SL to Cost (+$1.20)"),
-        (32, 438, 418, 580, tp2_l, f"${plan['tp2']}", f"R:R = 1 : {plan['rr']}  (+${plan['profit']})"),
-        (442, 438, 828, 580, "6. CLLD & 1H FLIP", f"{curr['clld']:+d}  ({ch_v})", "Liquidity Reversal Signal"),
+        (32, 114, 418, 256, "1. SUGGESTED ENTRY", f"${pl['ent']}", "Single Market Entry"),
+        (442, 114, 828, 256, "2. STOP-LOSS ($1 RISK)", f"${pl['sl']}", f"SL Distance: {pl['slp']}%"),
+        (32, 276, 418, 418, "3. ENTRY MARGIN (20X)", f"${pl['mrg']} USDT", f"Pos: ${pl['pos']} | Max Loss: $1"),
+        (442, 276, 828, 418, "4. TARGET 1 (SAFE 1.2R)", f"${pl['tp1']}", "Book 50% & SL to Cost (+$1.20)"),
+        (32, 438, 418, 580, t2l, f"${pl['tp2']}", f"R:R = 1 : {pl['rr']}  (+${pl['prof']})"),
+        (442, 438, 828, 580, "6. CLLD & 1H FLIP", f"{c['clld']:+d}  ({chv})", "Liquidity Reversal Signal"),
     ]
     for x1, y1, x2, y2, l, v, s in boxes:
-        d.rounded_rectangle([(x1, y1), (x2, y2)], radius=18, fill=crd_bg, outline=crd_brd, width=2)
-        d.text((x1 + 20, y1 + 14), l, font=fl, fill=acc_c)
+        d.rounded_rectangle([(x1, y1), (x2, y2)], radius=18, fill=cbg, outline=cbrd, width=2)
+        d.text((x1 + 20, y1 + 14), l, font=fl, fill=acc)
         d.text((x1 + 20, y1 + 48), v, font=fv, fill=(255, 255, 255))
         d.text((x1 + 20, y1 + 96), s, font=fs, fill=(210, 220, 215))
     buf = io.BytesIO()
@@ -183,6 +182,10 @@ async def main() -> None:
         sig, lbl = None, DISPLAY_NAMES.get(coin, f"{coin}USDT")
         if isinstance(prev, dict):
             pch, cch, la = prev.get("change_1h", 0), curr["change_1h"], prev.get("last_alert_type")
-            if curr["long_dist"] <= MAX_MAGNET_DIST_PCT and curr["long_str"] >= MIN_MAGNET_STRENGTH and pch <= 0 and cch > 0 and la != "EARLY_BULLISH":
+            if curr["long_dist"] <= MAX_DIST and curr["long_str"] >= MIN_STR and pch <= 0 and cch > 0 and la != "EARLY_BULLISH":
                 sig = "EARLY_BULLISH"
                 pl = calc_plan(True, curr)
+                cap = f"🟢 <b>BULLISH TURN — <code>{lbl}</code></b> (20x | $1 SL)\n🎯 Entry: <code>${pl['ent']}</code> | 🛑 SL: <code>${pl['sl']}</code> ({pl['slp']}%)\n💵 Margin (20x): <code>${pl['mrg']}</code> (Pos: ${pl['pos']})\n🏆 TP1: <code>${pl['tp1']}</code> | TP2 (Short Mag): <code>${pl['tp2']}</code>\n📈 <b>Target 2 R:R:</b> <code>1 : {pl['rr']}</code> (<b>+${pl['prof']}</b>)"
+                alerts.append((make_card(True, coin, curr, pl, pch, now_ist), cap))
+            elif curr["short_dist"] <= MAX_DIST and curr["short_str"] >= MIN_STR and pch >= 0 and cch < 0 and la != "EARLY_BEARISH":
+                sig = "EARLY_BEARISH"
