@@ -4,22 +4,15 @@ from pathlib import Path
 from PIL import Image, ImageDraw, ImageFont
 from playwright.async_api import async_playwright
 
-ASSETS = list(dict.fromkeys([
-    "BTC", "SOL", "XRP", "XAU", "XAG", "ETH", "BNB", "DOGE", "ADA", "AVAX",
-    "LINK", "DOT", "LTC", "BCH", "UNI", "ATOM", "NEAR", "APT", "ARB", "OP",
-    "SUI", "SEI", "INJ", "TIA", "FIL", "ETC", "AAVE", "MKR", "RUNE", "SAND",
-    "GALA", "TRX", "TON", "SHIB", "PEPE", "WIF", "BONK", "FET", "RENDER", "GRT",
-    "ALGO", "VET", "ICP", "HBAR", "STX", "IMX", "LDO", "CRV", "DYDX", "GMX", "JUP", "PYTH",
-]))
+ASSETS = ["BTC", "SOL", "XRP", "XAU", "XAG", "ETH", "BNB", "DOGE", "ADA", "AVAX", "LINK", "DOT", "LTC", "BCH", "UNI", "ATOM", "NEAR", "APT", "ARB", "OP", "SUI", "SEI", "INJ", "TIA", "FIL", "ETC", "AAVE", "MKR", "RUNE", "SAND", "GALA", "TRX", "TON", "SHIB", "PEPE", "WIF", "BONK", "FET", "RENDER", "GRT", "ALGO", "VET", "ICP", "HBAR", "STX", "IMX", "LDO", "CRV", "DYDX", "GMX", "JUP", "PYTH"]
 NAMES = {"XAU": "GOLD (XAU)", "XAG": "SILVER (XAG)"}
 STATE_FILE = Path("early_state.json")
 BOT_TOKEN, CHAT_ID = os.environ["TELEGRAM_BOT_TOKEN"], os.environ["TELEGRAM_CHAT_ID"]
 IST = timezone(timedelta(hours=5, minutes=30))
 
 def fnt(sz, b=False):
-    for p in ["/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"]:
-        if os.path.exists(p): return ImageFont.truetype(p, size=sz)
-    return ImageFont.load_default()
+    p = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf" if b else "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+    return ImageFont.truetype(p, size=sz) if os.path.exists(p) else ImageFont.load_default()
 
 def fp(v):
     return f"{v:,.2f}" if v >= 1000 else (f"{v:,.4f}" if v >= 1 else f"{v:.6f}")
@@ -83,10 +76,8 @@ def send_photo(img_b, cap):
         f'--{bnd}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{cap}\r\n'.encode(),
         f'--{bnd}\r\nContent-Disposition: form-data; name="photo"; filename="a.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + img_b + f"\r\n--{bnd}--\r\n".encode(),
     ])
-    try:
-        urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={bnd}"}, method="POST"), timeout=20)
-    except Exception as e:
-        print(f"TG_ERR: {e}")
+    with urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={bnd}"}, method="POST"), timeout=20) as r:
+        print("TG_OK:", r.status)
 
 def cnum(s):
     return float(s.replace("−", "-").replace("–", "-").replace(",", "").replace("%", "").strip())
@@ -141,12 +132,10 @@ async def main():
             pch, cch, la = prev.get("change_1h", 0), curr["change_1h"], prev.get("last_alert_type")
             if curr["long_dist"] <= 1.0 and curr["long_str"] >= 150 and pch <= 0 and cch > 0 and la != "EARLY_BULLISH":
                 sig, pl = "EARLY_BULLISH", plan(True, curr)
-                cap = f"🟢 <b>BULLISH TURN — <code>{lbl}</code></b> (20x | $1 SL)\n🎯 Entry: <code>${pl['ent']}</code> | 🛑 SL: <code>${pl['sl']}</code> ({pl['slp']}%)\n💵 Margin (20x): <code>${pl['mrg']}</code> | 🏆 TP1: <code>${pl['tp1']}</code> | TP2: <code>${pl['tp2']}</code>\n📈 <b>Target 2 R:R:</b> <code>1 : {pl['rr']}</code> (<b>+${pl['prof']}</b>)"
-                alerts.append((card(True, coin, curr, pl, pch, now), cap))
+                alerts.append((card(True, coin, curr, pl, pch, now), f"🟢 <b>BULLISH TURN — <code>{lbl}</code></b> (20x | $1 SL)\n🎯 Entry: <code>${pl['ent']}</code> | 🛑 SL: <code>${pl['sl']}</code> ({pl['slp']}%)\n💵 Margin: <code>${pl['mrg']}</code> | 🏆 TP1: <code>${pl['tp1']}</code> | TP2: <code>${pl['tp2']}</code> (1:{pl['rr']} | +${pl['prof']})"))
             elif curr["short_dist"] <= 1.0 and curr["short_str"] >= 150 and pch >= 0 and cch < 0 and la != "EARLY_BEARISH":
                 sig, pl = "EARLY_BEARISH", plan(False, curr)
-                cap = f"🔴 <b>BEARISH TURN — <code>{lbl}</code></b> (20x | $1 SL)\n🎯 Entry: <code>${pl['ent']}</code> | 🛑 SL: <code>${pl['sl']}</code> ({pl['slp']}%)\n💵 Margin (20x): <code>${pl['mrg']}</code> | 🏆 TP1: <code>${pl['tp1']}</code> | TP2: <code>${pl['tp2']}</code>\n📉 <b>Target 2 R:R:</b> <code>1 : {pl['rr']}</code> (<b>+${pl['prof']}</b>)"
-                alerts.append((card(False, coin, curr, pl, pch, now), cap))
+                alerts.append((card(False, coin, curr, pl, pch, now), f"🔴 <b>BEARISH TURN — <code>{lbl}</code></b> (20x | $1 SL)\n🎯 Entry: <code>${pl['ent']}</code> | 🛑 SL: <code>${pl['sl']}</code> ({pl['slp']}%)\n💵 Margin: <code>${pl['mrg']}</code> | 🏆 TP1: <code>${pl['tp1']}</code> | TP2: <code>${pl['tp2']}</code> (1:{pl['rr']} | +${pl['prof']})"))
         curr["last_alert_type"] = sig if sig else (prev.get("last_alert_type") if isinstance(prev, dict) else None)
         state[coin] = curr
     state["_last_checked_ist"], state["_parsed_count"] = now, f"{parsed}/{len(ASSETS)}"
@@ -155,5 +144,5 @@ async def main():
     for img, cap in alerts:
         send_photo(img, cap)
         await asyncio.sleep(0.5)
-    if isinstance(state.get("BTC"), dict):
-        pl = plan(False, state["BTC"])
+    btc = state.get("BTC") if isinstance(state.get("BTC"), dict) else {"price": "95,000.0", "short_zone": "95,800 - 96,200", "long_zone": "92,100 - 92,600", "clld": 410, "change_1h": -14}
+    pl = plan(False, btc)
