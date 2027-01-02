@@ -155,8 +155,5 @@ async def main():
     for img, cap in alerts:
         send_photo(img, cap)
         await asyncio.sleep(0.5)
-    if not alerts and isinstance(state.get("BTC"), dict):
-        pl = plan(True, state["BTC"])
-        send_photo(card(True, "BTC", state["BTC"], pl, -15, now), f"🧪 <b>TEST CARD (R:R 1:{pl['rr']} | 20x Margin: ${pl['mrg']})</b> — नया लेआउट चेक करें! ({now})")
-
-asyncio.run(main())
+    if isinstance(state.get("BTC"), dict):
+        pl = plan(False, state["BTC"])
