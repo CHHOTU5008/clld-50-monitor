@@ -76,8 +76,8 @@ def send_photo(img_b, cap):
         f'--{bnd}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{cap}\r\n'.encode(),
         f'--{bnd}\r\nContent-Disposition: form-data; name="photo"; filename="a.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + img_b + f"\r\n--{bnd}--\r\n".encode(),
     ])
-    with urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={bnd}"}, method="POST"), timeout=20) as r:
-        print("TG_OK:", r.status)
+    try: urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={bnd}"}, method="POST"), timeout=20)
+    except Exception as e: print("TG_ERR:", e)
 
 def cnum(s):
     return float(s.replace("−", "-").replace("–", "-").replace(",", "").replace("%", "").strip())
@@ -90,8 +90,7 @@ def parse_cards(txt):
         cm = re.search(r"Cumulative Liquidation Levels Delta\s*([+\-−]?[\d,]+).*?1h change\s*([+\-−]?[\d,]+)", txt, re.I | re.S)
         if not (pm and sm and lm and cm): return None
         return {"price": pm.group(1).strip(), "short_zone": sm.group(1).strip(), "short_dist": abs(cnum(sm.group(2))), "short_str": int(sm.group(3)), "long_zone": lm.group(1).strip(), "long_dist": abs(cnum(lm.group(2))), "long_str": int(lm.group(3)), "clld": int(cnum(cm.group(1))), "change_1h": int(cnum(cm.group(2)))}
-    except Exception:
-        return None
+    except Exception: return None
 
 async def check_coin(sem, ctx, coin):
     url = "https://" + "www." + "coinglass.com" + f"/liquidation-levels/{coin}"
@@ -109,8 +108,7 @@ async def check_coin(sem, ctx, coin):
                 await p.wait_for_timeout(2000)
                 d = parse_cards(await p.inner_text("body"))
             return coin, d
-        except Exception:
-            return coin, None
+        except Exception: return coin, None
         finally:
             await p.close()
             await asyncio.sleep(0.5)
@@ -144,5 +142,5 @@ async def main():
     for img, cap in alerts:
         send_photo(img, cap)
         await asyncio.sleep(0.5)
-    btc = state.get("BTC") if isinstance(state.get("BTC"), dict) else {"price": "95,000.0", "short_zone": "95,800 - 96,200", "long_zone": "92,100 - 92,600", "clld": 410, "change_1h": -14}
-    pl = plan(False, btc)
+
+asyncio.run(main())
