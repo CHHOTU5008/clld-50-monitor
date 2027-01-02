@@ -47,6 +47,18 @@
     "change_1h": 54,
     "last_alert_type": null
   },
-  "_last_checked_ist": "01-02 14:32 IST",
-  "_parsed_count": "0/52"
+  "_last_checked_ist": "01-02 14:33 IST",
+  "_parsed_count": "1/52",
+  "ATOM": {
+    "price": "0.8890",
+    "short_zone": "0.8922 \u2013 0.8951",
+    "short_dist": 0.53,
+    "short_str": 100,
+    "long_zone": "0.8719 \u2013 0.8741",
+    "long_dist": 1.83,
+    "long_str": 109,
+    "clld": 1134,
+    "change_1h": 220,
+    "last_alert_type": null
+  }
 }
