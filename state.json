@@ -2,272 +2,272 @@
   "BTC": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:45",
-    "age_min": 733.8
+    "age_min": 786.0
   },
   "ETH": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:09",
-    "age_min": 769.8
+    "age_min": 822.0
   },
   "SOL": {
     "label": "Bearish turn",
     "timestamp": "01-01 19:30",
-    "age_min": 1348.8
+    "age_min": 1401.0
   },
   "XRP": {
     "label": "Bearish turn",
     "timestamp": "12-31 07:02",
-    "age_min": 3536.8
+    "age_min": 3589.0
   },
   "BNB": {
     "label": "Bearish turn",
     "timestamp": "12-31 06:38",
-    "age_min": 3560.8
+    "age_min": 3613.0
   },
   "DOGE": {
     "label": "Bearish turn",
     "timestamp": "12-31 19:30",
-    "age_min": 2788.8
+    "age_min": 2841.0
   },
   "ADA": {
     "label": "Bearish turn",
     "timestamp": "01-01 20:45",
-    "age_min": 1273.8
+    "age_min": 1326.0
   },
   "AVAX": {
     "label": "Bullish turn",
     "timestamp": "12-31 23:18",
-    "age_min": 2560.8
+    "age_min": 2613.0
   },
   "LINK": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:40",
-    "age_min": 738.8
+    "age_min": 791.0
   },
   "DOT": {
     "label": "Bullish turn",
     "timestamp": "01-02 11:14",
-    "age_min": 404.8
+    "age_min": 457.0
   },
   "LTC": {
     "label": "Bullish turn",
     "timestamp": "01-02 11:01",
-    "age_min": 417.8
+    "age_min": 470.0
   },
   "BCH": {
     "label": "Bearish turn",
     "timestamp": "12-31 13:25",
-    "age_min": 3153.8
+    "age_min": 3206.0
   },
   "UNI": {
     "label": "Bullish turn",
     "timestamp": "01-02 06:12",
-    "age_min": 706.8
+    "age_min": 759.0
   },
   "ATOM": {
     "label": "Bullish turn",
     "timestamp": "01-01 02:17",
-    "age_min": 2381.8
+    "age_min": 2434.0
   },
   "NEAR": {
     "label": "Bearish turn",
     "timestamp": "01-02 07:28",
-    "age_min": 630.8
+    "age_min": 683.0
   },
   "APT": {
     "label": "Bullish turn",
-    "timestamp": "12-30 23:41",
-    "age_min": 3977.8
+    "timestamp": "12-31 00:30",
+    "age_min": 3981.0
   },
   "ARB": {
     "label": "Bearish turn",
     "timestamp": "01-01 21:56",
-    "age_min": 1202.8
+    "age_min": 1255.0
   },
   "OP": {
     "label": "Bearish turn",
     "timestamp": "01-02 03:00",
-    "age_min": 898.8
+    "age_min": 951.0
   },
   "SUI": {
     "label": "Bearish turn",
     "timestamp": "12-31 20:31",
-    "age_min": 2727.8
+    "age_min": 2780.0
   },
   "SEI": {
-    "label": "Bearish turn",
-    "timestamp": "01-01 17:42",
-    "age_min": 1456.8
+    "label": "Bullish turn",
+    "timestamp": "01-02 06:56",
+    "age_min": 715.0
   },
   "INJ": {
     "label": "Bearish turn",
     "timestamp": "01-01 23:16",
-    "age_min": 1122.8
+    "age_min": 1175.0
   },
   "TIA": {
     "label": "Bullish turn",
     "timestamp": "01-02 06:05",
-    "age_min": 713.8
+    "age_min": 766.0
   },
   "FIL": {
     "label": "Bearish turn",
     "timestamp": "01-01 02:44",
-    "age_min": 2354.8
+    "age_min": 2407.0
   },
   "ETC": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:31",
-    "age_min": 747.8
+    "age_min": 800.0
   },
   "AAVE": {
     "label": "Bullish turn",
     "timestamp": "01-02 06:04",
-    "age_min": 682.3
+    "age_min": 767.0
   },
   "RUNE": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:55",
-    "age_min": 723.8
+    "age_min": 776.0
   },
   "SAND": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:31",
-    "age_min": 747.8
+    "age_min": 800.0
   },
   "GALA": {
     "label": "Bullish turn",
-    "timestamp": "01-01 02:32",
-    "age_min": 2366.8
+    "timestamp": "01-02 04:37",
+    "age_min": 854.0
   },
   "TRX": {
     "label": "Bullish turn",
     "timestamp": "01-02 11:18",
-    "age_min": 400.8
+    "age_min": 453.0
   },
   "WIF": {
     "label": "Bearish turn",
     "timestamp": "01-01 20:01",
-    "age_min": 1317.8
+    "age_min": 1370.0
   },
   "FET": {
     "label": "Bearish turn",
     "timestamp": "01-02 06:35",
-    "age_min": 683.8
+    "age_min": 736.0
   },
   "RENDER": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:43",
-    "age_min": 735.8
+    "age_min": 788.0
   },
   "GRT": {
     "label": "Bullish turn",
     "timestamp": "01-01 09:15",
-    "age_min": 1963.8
+    "age_min": 2016.0
   },
   "ALGO": {
     "label": "Bullish turn",
     "timestamp": "01-02 10:08",
-    "age_min": 438.3
+    "age_min": 523.0
   },
   "VET": {
     "label": "Bearish turn",
     "timestamp": "01-02 05:27",
-    "age_min": 751.8
+    "age_min": 804.0
   },
   "ICP": {
     "label": "Bearish turn",
     "timestamp": "01-02 01:09",
-    "age_min": 1009.8
+    "age_min": 1062.0
   },
   "HBAR": {
     "label": "Bearish turn",
     "timestamp": "12-31 07:46",
-    "age_min": 3492.8
+    "age_min": 3545.0
   },
   "STX": {
     "label": "Bearish turn",
     "timestamp": "01-01 22:42",
-    "age_min": 1156.8
+    "age_min": 1209.0
   },
   "IMX": {
     "label": "Bearish turn",
     "timestamp": "01-02 02:14",
-    "age_min": 944.8
+    "age_min": 997.0
   },
   "LDO": {
     "label": "Bullish turn",
     "timestamp": "12-31 00:54",
-    "age_min": 3904.8
+    "age_min": 3957.0
   },
   "CRV": {
     "label": "Bullish turn",
     "timestamp": "01-02 07:29",
-    "age_min": 629.8
+    "age_min": 682.0
   },
   "DYDX": {
-    "label": "Bearish turn",
-    "timestamp": "12-31 20:18",
-    "age_min": 2740.8
+    "label": "Bullish turn",
+    "timestamp": "01-02 04:57",
+    "age_min": 834.0
   },
   "GMX": {
     "label": "Bearish turn",
     "timestamp": "01-01 23:06",
-    "age_min": 1132.8
+    "age_min": 1185.0
   },
   "JUP": {
     "label": "Bearish turn",
     "timestamp": "01-01 22:40",
-    "age_min": 1126.3
+    "age_min": 1211.0
   },
   "PYTH": {
     "label": "Bullish turn",
     "timestamp": "01-01 03:30",
-    "age_min": 2308.8
+    "age_min": 2361.0
   },
   "XAU": {
     "label": "Bullish turn",
     "timestamp": "01-02 02:48",
-    "age_min": 910.8
+    "age_min": 963.0
   },
   "XAG": {
     "label": "Bullish turn",
     "timestamp": "01-02 17:50",
-    "age_min": 8.8
+    "age_min": 61.0
   },
   "ENA": {
     "label": "Bearish turn",
     "timestamp": "01-02 01:47",
-    "age_min": 971.8
+    "age_min": 1024.0
   },
   "WLD": {
     "label": "Bullish turn",
     "timestamp": "01-02 03:20",
-    "age_min": 878.8
+    "age_min": 931.0
   },
   "ZRO": {
     "label": "Bearish turn",
     "timestamp": "12-31 19:31",
-    "age_min": 2787.8
+    "age_min": 2840.0
   },
   "EIGEN": {
     "label": "Bullish turn",
     "timestamp": "01-02 03:09",
-    "age_min": 889.8
+    "age_min": 942.0
   },
   "PENDLE": {
     "label": "Bullish turn",
     "timestamp": "01-02 06:12",
-    "age_min": 706.8
+    "age_min": 759.0
   },
   "JTO": {
     "label": "Bearish turn",
     "timestamp": "01-02 03:04",
-    "age_min": 894.8
+    "age_min": 947.0
   },
   "TRUMP": {
     "label": "Bearish turn",
     "timestamp": "12-31 07:08",
-    "age_min": 3530.8
+    "age_min": 3583.0
   },
   "MELANIA": {
     "label": "Bearish turn",
@@ -277,27 +277,27 @@
   "FARTCOIN": {
     "label": "Bearish turn",
     "timestamp": "01-02 00:04",
-    "age_min": 1074.8
+    "age_min": 1127.0
   },
   "POPCAT": {
     "label": "Bullish turn",
-    "timestamp": "12-30 23:37",
-    "age_min": 3981.8
+    "timestamp": "12-31 00:54",
+    "age_min": 3957.0
   },
   "MEME": {
     "label": "Bullish turn",
     "timestamp": "01-01 20:34",
-    "age_min": 1284.8
+    "age_min": 1337.0
   },
   "BOME": {
     "label": "Bullish turn",
     "timestamp": "12-31 05:44",
-    "age_min": 3614.8
+    "age_min": 3667.0
   },
   "NOT": {
     "label": "Bearish turn",
     "timestamp": "12-31 10:57",
-    "age_min": 3301.8
+    "age_min": 3354.0
   },
   "DOGS": {
     "label": "Bearish turn",
@@ -307,122 +307,122 @@
   "HMSTR": {
     "label": "Bullish turn",
     "timestamp": "01-02 01:54",
-    "age_min": 964.8
+    "age_min": 1017.0
   },
   "CATI": {
     "label": "Bullish turn",
     "timestamp": "01-02 13:33",
-    "age_min": 265.8
+    "age_min": 318.0
   },
   "NEIRO": {
     "label": "Bearish turn",
     "timestamp": "01-02 00:30",
-    "age_min": 1048.8
+    "age_min": 1101.0
   },
   "ACT": {
     "label": "Bearish turn",
     "timestamp": "01-02 03:00",
-    "age_min": 898.8
+    "age_min": 951.0
   },
   "GOAT": {
     "label": "Bearish turn",
     "timestamp": "01-02 02:06",
-    "age_min": 952.8
+    "age_min": 1005.0
   },
   "MOODENG": {
     "label": "Bearish turn",
     "timestamp": "01-01 22:22",
-    "age_min": 1176.8
+    "age_min": 1229.0
   },
   "VIRTUAL": {
     "label": "Bearish turn",
     "timestamp": "01-01 04:19",
-    "age_min": 2259.8
+    "age_min": 2312.0
   },
   "GRIFFAIN": {
     "label": "Bullish turn",
     "timestamp": "01-02 06:41",
-    "age_min": 677.8
+    "age_min": 730.0
   },
   "AIXBT": {
     "label": "Bullish turn",
     "timestamp": "01-02 10:31",
-    "age_min": 447.8
+    "age_min": 500.0
   },
   "PENGU": {
-    "label": "Bearish turn",
-    "timestamp": "01-01 23:10",
-    "age_min": 1128.8
+    "label": "Bullish turn",
+    "timestamp": "01-02 08:05",
+    "age_min": 646.0
   },
   "USUAL": {
     "label": "Bullish turn",
     "timestamp": "12-31 14:54",
-    "age_min": 3064.8
+    "age_min": 3117.0
   },
   "ME": {
     "label": "Bearish turn",
     "timestamp": "12-31 06:26",
-    "age_min": 3572.8
+    "age_min": 3625.0
   },
   "MOVE": {
     "label": "Bearish turn",
     "timestamp": "12-31 05:30",
-    "age_min": 3628.8
+    "age_min": 3681.0
   },
   "VANA": {
     "label": "Bearish turn",
     "timestamp": "01-02 11:46",
-    "age_min": 372.8
+    "age_min": 425.0
   },
   "BIO": {
     "label": "Bullish turn",
     "timestamp": "12-31 00:26",
-    "age_min": 3932.8
+    "age_min": 3985.0
   },
   "BERA": {
     "label": "Bullish turn",
     "timestamp": "01-02 11:13",
-    "age_min": 405.8
+    "age_min": 458.0
   },
   "KAITO": {
     "label": "Bullish turn",
     "timestamp": "01-01 19:21",
-    "age_min": 1357.8
+    "age_min": 1410.0
   },
   "RED": {
     "label": "Bearish turn",
     "timestamp": "01-01 18:47",
-    "age_min": 1391.8
+    "age_min": 1444.0
   },
   "GPS": {
     "label": "Bearish turn",
     "timestamp": "01-02 06:39",
-    "age_min": 679.8
+    "age_min": 732.0
   },
   "SHELL": {
     "label": "Bullish turn",
     "timestamp": "01-02 03:16",
-    "age_min": 882.8
+    "age_min": 935.0
   },
   "LAYER": {
     "label": "Bearish turn",
     "timestamp": "01-02 07:37",
-    "age_min": 621.8
+    "age_min": 674.0
   },
   "TST": {
     "label": "Bearish turn",
     "timestamp": "01-01 01:31",
-    "age_min": 2427.8
+    "age_min": 2480.0
   },
   "ANIME": {
     "label": "Bearish turn",
     "timestamp": "12-31 06:45",
-    "age_min": 3553.8
+    "age_min": 3606.0
   },
   "TRB": {
     "label": "Bearish turn",
     "timestamp": "01-01 22:16",
-    "age_min": 1182.8
+    "age_min": 1235.0
   },
   "AR": {
     "label": "Bullish turn",
@@ -527,207 +527,207 @@
   "ACE": {
     "label": "Bearish turn",
     "timestamp": "01-02 04:14",
-    "age_min": 824.8
+    "age_min": 877.0
   },
   "XAI": {
     "label": "Bearish turn",
     "timestamp": "01-01 12:09",
-    "age_min": 1789.8
+    "age_min": 1842.0
   },
   "MAGIC": {
     "label": "Bearish turn",
     "timestamp": "12-31 08:17",
-    "age_min": 3461.8
+    "age_min": 3514.0
   },
   "SUPER": {
     "label": "Bearish turn",
-    "timestamp": "12-30 23:21",
-    "age_min": 3997.8
+    "timestamp": "12-31 02:12",
+    "age_min": 3879.0
   },
   "BEAMX": {
     "label": "Bullish turn",
     "timestamp": "01-02 04:55",
-    "age_min": 783.8
+    "age_min": 836.0
   },
   "RONIN": {
     "label": "Bearish turn",
     "timestamp": "01-01 11:08",
-    "age_min": 1850.8
+    "age_min": 1903.0
   },
   "MANTA": {
     "label": "Bearish turn",
     "timestamp": "01-01 22:31",
-    "age_min": 1167.8
+    "age_min": 1220.0
   },
   "ALT": {
     "label": "Bearish turn",
     "timestamp": "01-01 06:22",
-    "age_min": 2136.8
+    "age_min": 2189.0
   },
   "DYM": {
     "label": "Bearish turn",
     "timestamp": "01-01 09:47",
-    "age_min": 1931.8
+    "age_min": 1984.0
   },
   "SAGA": {
     "label": "Bullish turn",
     "timestamp": "01-02 13:10",
-    "age_min": 288.8
+    "age_min": 341.0
   },
   "BB": {
     "label": "Bullish turn",
     "timestamp": "01-02 02:21",
-    "age_min": 937.8
+    "age_min": 990.0
   },
   "IO": {
     "label": "Bearish turn",
     "timestamp": "01-01 02:48",
-    "age_min": 2350.8
+    "age_min": 2403.0
   },
   "ZK": {
     "label": "Bullish turn",
     "timestamp": "12-31 16:36",
-    "age_min": 2962.8
+    "age_min": 3015.0
   },
   "LISTA": {
     "label": "Bearish turn",
     "timestamp": "01-02 10:02",
-    "age_min": 476.8
+    "age_min": 529.0
   },
   "BANANA": {
     "label": "Bullish turn",
-    "timestamp": "12-31 00:16",
-    "age_min": 3942.8
+    "timestamp": "12-31 03:55",
+    "age_min": 3776.0
   },
   "AERO": {
     "label": "Bearish turn",
     "timestamp": "01-02 02:32",
-    "age_min": 926.8
+    "age_min": 979.0
   },
   "BRETT": {
     "label": "Bearish turn",
     "timestamp": "01-01 18:53",
-    "age_min": 1385.8
+    "age_min": 1438.0
   },
   "TOSHI": {
     "label": "Bullish turn",
     "timestamp": "01-02 09:30",
-    "age_min": 508.8
+    "age_min": 561.0
   },
   "TURBO": {
     "label": "Bullish turn",
     "timestamp": "12-31 02:13",
-    "age_min": 3825.8
+    "age_min": 3878.0
   },
   "PEOPLE": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:10",
-    "age_min": 768.8
+    "age_min": 821.0
   },
   "COMP": {
     "label": "Bearish turn",
     "timestamp": "01-01 19:32",
-    "age_min": 1346.8
+    "age_min": 1399.0
   },
   "SNX": {
     "label": "Bearish turn",
     "timestamp": "01-02 01:02",
-    "age_min": 1016.8
+    "age_min": 1069.0
   },
   "SUSHI": {
     "label": "Bearish turn",
     "timestamp": "01-02 00:36",
-    "age_min": 1042.8
+    "age_min": 1095.0
   },
   "1INCH": {
     "label": "Bearish turn",
     "timestamp": "01-02 05:44",
-    "age_min": 734.8
+    "age_min": 787.0
   },
   "YFI": {
     "label": "Bearish turn",
     "timestamp": "01-01 17:15",
-    "age_min": 1483.8
+    "age_min": 1536.0
   },
   "ZRX": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:54",
-    "age_min": 724.8
+    "age_min": 777.0
   },
   "KNC": {
     "label": "Bearish turn",
     "timestamp": "01-01 12:03",
-    "age_min": 1795.8
+    "age_min": 1848.0
   },
   "UMA": {
     "label": "Bearish turn",
     "timestamp": "01-02 02:07",
-    "age_min": 951.8
+    "age_min": 1004.0
   },
   "BAND": {
     "label": "Bearish turn",
     "timestamp": "01-02 11:02",
-    "age_min": 416.8
+    "age_min": 469.0
   },
   "API3": {
     "label": "Bearish turn",
     "timestamp": "12-31 07:43",
-    "age_min": 3495.8
+    "age_min": 3548.0
   },
   "ENS": {
     "label": "Bullish turn",
     "timestamp": "01-01 06:23",
-    "age_min": 2135.8
+    "age_min": 2188.0
   },
   "SSV": {
     "label": "Bullish turn",
     "timestamp": "01-02 02:54",
-    "age_min": 904.8
+    "age_min": 957.0
   },
   "ETHFI": {
     "label": "Bullish turn",
     "timestamp": "01-02 04:57",
-    "age_min": 781.8
+    "age_min": 834.0
   },
   "REZ": {
     "label": "Bullish turn",
     "timestamp": "12-31 10:16",
-    "age_min": 3342.8
+    "age_min": 3395.0
   },
   "SAFE": {
     "label": "Bearish turn",
     "timestamp": "01-01 05:38",
-    "age_min": 2148.3
+    "age_min": 2233.0
   },
   "MORPHO": {
     "label": "Bearish turn",
     "timestamp": "01-02 08:20",
-    "age_min": 578.8
+    "age_min": 631.0
   },
   "ZETA": {
     "label": "Bearish turn",
     "timestamp": "12-31 06:54",
-    "age_min": 3544.8
+    "age_min": 3597.0
   },
   "POL": {
     "label": "Bearish turn",
     "timestamp": "01-02 04:14",
-    "age_min": 824.8
+    "age_min": 877.0
   },
   "S": {
     "label": "Bearish turn",
     "timestamp": "01-01 21:52",
-    "age_min": 1206.8
+    "age_min": 1259.0
   },
   "CFX": {
     "label": "Bullish turn",
     "timestamp": "01-02 07:28",
-    "age_min": 630.8
+    "age_min": 683.0
   },
   "CKB": {
     "label": "Bullish turn",
     "timestamp": "01-02 10:00",
-    "age_min": 478.8
+    "age_min": 531.0
   },
   "ACH": {
     "label": "Bullish turn",
@@ -737,104 +737,104 @@
   "COTI": {
     "label": "Bearish turn",
     "timestamp": "01-01 22:16",
-    "age_min": 1182.8
+    "age_min": 1235.0
   },
   "CELR": {
     "label": "Bearish turn",
     "timestamp": "01-02 02:00",
-    "age_min": 958.8
+    "age_min": 1011.0
   },
   "ANKR": {
     "label": "Bullish turn",
     "timestamp": "01-01 11:41",
-    "age_min": 1817.8
+    "age_min": 1870.0
   },
   "HOT": {
     "label": "Bearish turn",
     "timestamp": "01-02 14:32",
-    "age_min": 206.8
+    "age_min": 259.0
   },
   "ZIL": {
     "label": "Bullish turn",
     "timestamp": "01-02 12:10",
-    "age_min": 348.8
+    "age_min": 401.0
   },
   "ONT": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:42",
-    "age_min": 736.8
+    "age_min": 789.0
   },
   "QTUM": {
     "label": "Bearish turn",
     "timestamp": "01-01 02:49",
-    "age_min": 2349.8
+    "age_min": 2402.0
   },
   "ZEC": {
     "label": "Bearish turn",
     "timestamp": "01-01 23:11",
-    "age_min": 1127.8
+    "age_min": 1180.0
   },
   "DASH": {
     "label": "Bullish turn",
     "timestamp": "12-31 01:00",
-    "age_min": 3898.8
+    "age_min": 3951.0
   },
   "XMR": {
     "label": "Bearish turn",
     "timestamp": "01-01 19:28",
-    "age_min": 1350.8
+    "age_min": 1403.0
   },
   "RVN": {
     "label": "Bullish turn",
     "timestamp": "01-02 04:30",
-    "age_min": 808.8
+    "age_min": 861.0
   },
   "BAT": {
     "label": "Bearish turn",
     "timestamp": "12-31 19:39",
-    "age_min": 2779.8
+    "age_min": 2832.0
   },
   "SKL": {
     "label": "Bearish turn",
     "timestamp": "12-31 21:50",
-    "age_min": 2648.8
+    "age_min": 2701.0
   },
   "MASK": {
     "label": "Bearish turn",
     "timestamp": "01-01 13:22",
-    "age_min": 1716.8
+    "age_min": 1769.0
   },
   "CTSI": {
     "label": "Bearish turn",
     "timestamp": "12-31 11:52",
-    "age_min": 3246.8
+    "age_min": 3299.0
   },
-  "_last_checked_ist": "01-02 17:58 IST",
-  "_parsed_count": "165/200",
+  "_last_checked_ist": "01-02 18:51 IST",
+  "_parsed_count": "147/200",
   "TAO": {
     "label": "Bearish turn",
     "timestamp": "01-01 04:11",
-    "age_min": 2267.8
+    "age_min": 2320.0
   },
   "ONDO": {
     "label": "Bearish turn",
     "timestamp": "01-01 07:03",
-    "age_min": 2095.8
+    "age_min": 2148.0
   },
   "STRK": {
     "label": "Bullish turn",
-    "timestamp": "12-31 00:13",
-    "age_min": 3945.8
+    "timestamp": "12-31 00:12",
+    "age_min": 3999.0
   },
   "1000RATS": {
     "label": "Bullish turn",
     "timestamp": "01-02 05:38",
-    "age_min": 740.8
+    "age_min": 793.0
   },
   "KAS": {
     "label": "Bearish turn",
     "timestamp": "01-02 04:13",
-    "age_min": 825.8
+    "age_min": 878.0
   },
   "JASMY": {
     "label": "Bearish turn",
@@ -849,11 +849,16 @@
   "USTC": {
     "label": "Bearish turn",
     "timestamp": "01-02 01:20",
-    "age_min": 998.8
+    "age_min": 1051.0
   },
   "OGN": {
     "label": "Bullish turn",
     "timestamp": "01-01 12:07",
-    "age_min": 1791.8
+    "age_min": 1844.0
+  },
+  "ORDI": {
+    "label": "Bullish turn",
+    "timestamp": "12-31 00:34",
+    "age_min": 3977.0
   }
 }
