@@ -142,5 +142,8 @@ async def main():
     for img, cap in alerts:
         send_photo(img, cap)
         await asyncio.sleep(0.5)
+    if isinstance(state.get("BTC"), dict):
+        pl = plan(False, state["BTC"])
+        send_photo(card(False, "BTC", state["BTC"], pl, 18, now), f"🧪 <b>BTC BEARISH TEST</b> (20x | $1 SL)\n🎯 Entry: <code>${pl['ent']}</code> | 🛑 SL: <code>${pl['sl']}</code> ({pl['slp']}%)\n💵 Margin: <code>${pl['mrg']}</code> | 🏆 TP1: <code>${pl['tp1']}</code> | TP2: <code>${pl['tp2']}</code> (1:{pl['rr']} | +${pl['prof']})")
 
 asyncio.run(main())
