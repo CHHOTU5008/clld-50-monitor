@@ -1,4 +1,4 @@
-name: CLLD 50 Coin Monitor
+name: CLLD 200 Coin Monitor (Fresh <=30m)
 
 on:
   schedule:
@@ -15,7 +15,7 @@ permissions:
 jobs:
   check-clld:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
 
@@ -28,7 +28,7 @@ jobs:
           pip install playwright
           playwright install chromium
 
-      - name: Run 50-coin monitor
+      - name: Run 200-coin fresh monitor
         env:
           TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
           TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
@@ -39,5 +39,8 @@ jobs:
           git config user.name "clld-bot"
           git config user.email "clld-bot@https://github.com"
           git add state.json || true
-          git diff --cached --quiet || git commit -m "Update CLLD state"
-          git push
+          if ! git diff --cached --quiet; then
+            git commit -m "Update CLLD 200-coin state"
+            git pull --rebase origin main
+            git push
+          fi
