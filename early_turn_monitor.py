@@ -129,12 +129,12 @@ async def check_coin(sem: asyncio.Semaphore, ctx, coin: str):
         page = await ctx.new_page()
         await page.route("**/*", lambda r: r.abort() if r.request.resource_type in ["image", "media", "font", "stylesheet"] else r.continue_())
         try:
-            await page.goto(url, wait_until="domcontentloaded", timeout=18000)
-            await page.wait_for_timeout(1200)
+            await page.goto(url, wait_until="domcontentloaded", timeout=25000)
+            await page.wait_for_selector("text=Last price", timeout=15000)
             btn = page.get_by_text("7D - 3m", exact=True)
             if await btn.count() > 0:
                 await btn.first.click()
-                await page.wait_for_timeout(1500)
+                await page.wait_for_timeout(1800)
             return coin, parse_cards(await page.inner_text("body"))
         except Exception:
             return coin, None
@@ -148,7 +148,7 @@ async def main() -> None:
     async with async_playwright() as p:
         browser = await p.chromium.launch(headless=True)
         ctx = await browser.new_context(user_agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/126.0.0.0 Safari/537.36", viewport={"width": 1280, "height": 800})
-        sem = asyncio.Semaphore(8)
+        sem = asyncio.Semaphore(3)
         results = await asyncio.gather(*[check_coin(sem, ctx, c) for c in ASSETS])
         await browser.close()
     for coin, curr in results:
@@ -158,7 +158,7 @@ async def main() -> None:
         prev = state.get(coin)
         sig = None
         lbl = DISPLAY_NAMES.get(coin, f"{coin}USDT")
-        if prev is not None:
+        if prev is not None and isinstance(prev, dict):
             p_ch, c_ch, last_a = prev.get("change_1h", 0), curr["change_1h"], prev.get("last_alert_type")
             if curr["long_dist"] <= MAX_MAGNET_DIST_PCT and curr["long_str"] >= MIN_MAGNET_STRENGTH and p_ch <= 0 and c_ch > 0 and last_a != "EARLY_BULLISH":
                 sig = "EARLY_BULLISH"
@@ -166,7 +166,7 @@ async def main() -> None:
             elif curr["short_dist"] <= MAX_MAGNET_DIST_PCT and curr["short_str"] >= MIN_MAGNET_STRENGTH and p_ch >= 0 and c_ch < 0 and last_a != "EARLY_BEARISH":
                 sig = "EARLY_BEARISH"
                 alerts.append((generate_alert_card(False, coin, curr, p_ch, now_ist), f"🔴 <b>BEARISH TURN — <code>{lbl}</code></b> (7D-3m)\n💰 Price: <code>${curr['price']}</code> | 🧲 Short Magnet: <code>{curr['short_zone']}</code> (+{curr['short_dist']}%)"))
-        curr["last_alert_type"] = sig if sig else (prev.get("last_alert_type") if prev else None)
+        curr["last_alert_type"] = sig if sig else (prev.get("last_alert_type") if isinstance(prev, dict) else None)
         state[coin] = curr
     state["_last_checked_ist"] = now_ist
     state["_parsed_count"] = f"{parsed}/{len(ASSETS)}"
