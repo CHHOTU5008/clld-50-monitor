@@ -38,9 +38,7 @@ def card(bull, coin, c, pl, pch, now):
     w, h, lbl = 860, 620, NAMES.get(coin, f"{coin}USDT")
     bg, brd, bbg, btx = ((6, 44, 26), (0, 230, 118), (0, 200, 95), (5, 25, 14)) if bull else ((52, 10, 18), (255, 59, 92), (245, 45, 78), (255, 255, 255))
     cbg, cbrd, acc = ((12, 68, 41), (24, 120, 74), (105, 255, 175)) if bull else ((82, 18, 30), (145, 34, 54), (255, 145, 162))
-    ttl = "BULLISH TURN (LONG)" if bull else "BEARISH TURN (SHORT)"
-    chv = f"{pch} -> +{c['change_1h']}" if bull else f"{pch:+d} -> {c['change_1h']}"
-    t2l = "5. TARGET 2 (SHORT MAG)" if bull else "5. TARGET 2 (LONG MAG)"
+    ttl, chv, t2l = ("BULLISH TURN (LONG)", f"{pch} -> +{c['change_1h']}", "5. TARGET 2 (SHORT MAG)") if bull else ("BEARISH TURN (SHORT)", f"{pch:+d} -> {c['change_1h']}", "5. TARGET 2 (LONG MAG)")
     img = Image.new("RGB", (w, h), color=bg)
     d = ImageDraw.Draw(img)
     d.rounded_rectangle([(10, 10), (w - 10, h - 10)], radius=24, outline=brd, width=4)
@@ -70,19 +68,13 @@ def card(bull, coin, c, pl, pch, now):
 def send_photo(img_b, cap):
     url = "https://" + "api." + "telegram.org" + f"/bot{BOT_TOKEN}/sendPhoto"
     bnd = f"----B{uuid.uuid4().hex}"
-    body = b"".join([
-        f'--{bnd}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{CHAT_ID}\r\n'.encode(),
-        f'--{bnd}\r\nContent-Disposition: form-data; name="parse_mode"\r\n\r\nHTML\r\n'.encode(),
-        f'--{bnd}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{cap}\r\n'.encode(),
-        f'--{bnd}\r\nContent-Disposition: form-data; name="photo"; filename="a.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + img_b + f"\r\n--{bnd}--\r\n".encode(),
-    ])
+    body = b"".join([f'--{bnd}\r\nContent-Disposition: form-data; name="chat_id"\r\n\r\n{CHAT_ID}\r\n'.encode(), f'--{bnd}\r\nContent-Disposition: form-data; name="parse_mode"\r\n\r\nHTML\r\n'.encode(), f'--{bnd}\r\nContent-Disposition: form-data; name="caption"\r\n\r\n{cap}\r\n'.encode(), f'--{bnd}\r\nContent-Disposition: form-data; name="photo"; filename="a.png"\r\nContent-Type: image/png\r\n\r\n'.encode() + img_b + f"\r\n--{bnd}--\r\n".encode()])
     try: urllib.request.urlopen(urllib.request.Request(url, data=body, headers={"Content-Type": f"multipart/form-data; boundary={bnd}"}, method="POST"), timeout=20)
     except Exception as e: print("TG_ERR:", e)
 
 def send_text(txt):
     url = "https://" + "api." + "telegram.org" + f"/bot{BOT_TOKEN}/sendMessage"
-    data = urllib.parse.urlencode({"chat_id": CHAT_ID, "text": txt, "parse_mode": "HTML"}).encode()
-    try: urllib.request.urlopen(urllib.request.Request(url, data=data, method="POST"), timeout=15)
+    try: urllib.request.urlopen(urllib.request.Request(url, data=urllib.parse.urlencode({"chat_id": CHAT_ID, "text": txt, "parse_mode": "HTML"}).encode(), method="POST"), timeout=15)
     except Exception as e: print("TG_TXT_ERR:", e)
 
 def cnum(s):
@@ -94,8 +86,7 @@ def parse_cards(txt):
         sm = re.search(r"Nearest short magnet zone\s*([\d,\.]+\s*[–-]\s*[\d,\.]+)\s*([+\-−]?[\d\.]+%)\s*·\s*Strength\s*(\d+)", txt, re.I)
         lm = re.search(r"Nearest long magnet zone\s*([\d,\.]+\s*[–-]\s*[\d,\.]+)\s*([+\-−]?[\d\.]+%)\s*·\s*Strength\s*(\d+)", txt, re.I)
         cm = re.search(r"Cumulative Liquidation Levels Delta\s*([+\-−]?[\d,]+).*?1h change\s*([+\-−]?[\d,]+)", txt, re.I | re.S)
-        if not (pm and sm and lm and cm): return None
-        return {"price": pm.group(1).strip(), "short_zone": sm.group(1).strip(), "short_dist": abs(cnum(sm.group(2))), "short_str": int(sm.group(3)), "long_zone": lm.group(1).strip(), "long_dist": abs(cnum(lm.group(2))), "long_str": int(lm.group(3)), "clld": int(cnum(cm.group(1))), "change_1h": int(cnum(cm.group(2)))}
+        return {"price": pm.group(1).strip(), "short_zone": sm.group(1).strip(), "short_dist": abs(cnum(sm.group(2))), "short_str": int(sm.group(3)), "long_zone": lm.group(1).strip(), "long_dist": abs(cnum(lm.group(2))), "long_str": int(lm.group(3)), "clld": int(cnum(cm.group(1))), "change_1h": int(cnum(cm.group(2)))} if (pm and sm and lm and cm) else None
     except Exception: return None
 
 async def check_coin(sem, ctx, coin):
@@ -109,10 +100,7 @@ async def check_coin(sem, ctx, coin):
             if await btn.count() > 0:
                 await btn.first.click()
                 await p.wait_for_timeout(2000)
-            d = parse_cards(await p.inner_text("body"))
-            if not d:
-                await p.wait_for_timeout(2000)
-                d = parse_cards(await p.inner_text("body"))
+            d = parse_cards(await p.inner_text("body")) or (await p.wait_for_timeout(2000) or parse_cards(await p.inner_text("body")))
             return coin, d
         except Exception: return coin, None
         finally:
@@ -149,4 +137,8 @@ async def main():
         state["_last_hb"] = hb_slot
         send_text(f"🤖 <b>Early Turn Bot Active</b> ({now}) — <code>{parsed}/{len(ASSETS)}</code> assets scanned on 7D-3m.")
     STATE_FILE.write_text(json.dumps(state, indent=2), encoding="utf-8")
-    print(f"[{now}] Parsed {parsed}/{len(ASSETS)} assets.")
+    for img, cap in alerts:
+        send_photo(img, cap)
+        await asyncio.sleep(0.5)
+
+asyncio.run(main())
